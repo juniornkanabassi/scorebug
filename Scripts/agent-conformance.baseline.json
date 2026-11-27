@@ -1,0 +1,5746 @@
+{
+ "captured": "2026-11-27T02:16:41Z",
+ "catalogue": [
+  {
+   "description": "Report app version and both matches without launching.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "status"
+  },
+  {
+   "description": "Resolve clubs and set up a match; resets score unless --keep-score.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "away": {
+      "description": "Away club name",
+      "type": "string"
+     },
+     "competition": {
+      "description": "Competition name or id",
+      "type": "string"
+     },
+     "dryRun": {
+      "description": "Resolve without changing anything",
+      "type": "boolean"
+     },
+     "firstLeg": {
+      "description": "First-leg score H-A",
+      "type": "string"
+     },
+     "force": {
+      "description": "Accept weak club matches or replace a live match",
+      "type": "boolean"
+     },
+     "home": {
+      "description": "Home club name",
+      "type": "string"
+     },
+     "keepScore": {
+      "description": "Keep score and phase",
+      "type": "boolean"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "match_set"
+  },
+  {
+   "description": "Put this slot on air.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "show"
+  },
+  {
+   "description": "Take this slot off air.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "hide"
+  },
+  {
+   "description": "Reset the match, retaining teams, competition and first leg.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     },
+     "yes": {
+      "description": "Required confirmation",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "yes"
+    ],
+    "type": "object"
+   },
+   "name": "reset"
+  },
+  {
+   "description": "Add one goal, then attach its scorer and minute.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "minute": {
+      "description": "Goal minute",
+      "maximum": 130,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "ownGoal": {
+      "description": "Own goal",
+      "type": "boolean"
+     },
+     "penalty": {
+      "description": "Penalty",
+      "type": "boolean"
+     },
+     "plus": {
+      "description": "Added minutes",
+      "maximum": 30,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "scorer": {
+      "description": "Scorer name",
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "side": {
+      "description": "Scoring side",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "side"
+    ],
+    "type": "object"
+   },
+   "name": "goal_add"
+  },
+  {
+   "description": "Remove a goal by id or the latest on a side.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "goalId": {
+      "description": "Goal UUID",
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "side": {
+      "description": "Scoring side",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "goal_remove"
+  },
+  {
+   "description": "Start a period or resume the current live period.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "period": {
+      "description": "Period to start",
+      "enum": [
+       "firstHalf",
+       "secondHalf",
+       "extraFirst",
+       "extraSecond"
+      ],
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "clock_start"
+  },
+  {
+   "description": "Pause the master clock.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "clock_stop"
+  },
+  {
+   "description": "Adjust the master clock by seconds or to cumulative mm:ss.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "by": {
+      "description": "Signed seconds",
+      "maximum": 10000,
+      "minimum": -10000,
+      "type": "integer"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     },
+     "to": {
+      "description": "Cumulative mm:ss",
+      "type": "string"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "clock_adjust"
+  },
+  {
+   "description": "List fixtures for a date and optional competition.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "competition": {
+      "description": "Competition name or id",
+      "type": "string"
+     },
+     "date": {
+      "description": "today or YYYY-MM-DD",
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "fixture_list"
+  },
+  {
+   "description": "Load a numbered fixture; refuses a live slot unless --force.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "competition": {
+      "description": "Competition name or id",
+      "type": "string"
+     },
+     "date": {
+      "description": "today or YYYY-MM-DD",
+      "type": "string"
+     },
+     "force": {
+      "description": "Replace a live match",
+      "type": "boolean"
+     },
+     "pick": {
+      "description": "1-based fixture number",
+      "minimum": 1,
+      "type": "integer"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "pick"
+    ],
+    "type": "object"
+   },
+   "name": "fixture_load"
+  },
+  {
+   "description": "List available themes and each slot\u2019s effective theme.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "theme_list"
+  },
+  {
+   "description": "Set a theme override; default uses the competition\u2019s theme.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "description": "Theme id or default",
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "type": "object"
+   },
+   "name": "theme_set"
+  },
+  {
+   "description": "Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "goalId": {
+      "description": "Goal UUID from status",
+      "type": "string"
+     },
+     "minute": {
+      "description": "Goal minute",
+      "maximum": 130,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "noOwnGoal": {
+      "description": "Clear the own goal mark",
+      "type": "boolean"
+     },
+     "noPenalty": {
+      "description": "Clear the penalty mark",
+      "type": "boolean"
+     },
+     "ownGoal": {
+      "description": "Mark as an own goal",
+      "type": "boolean"
+     },
+     "penalty": {
+      "description": "Mark as a penalty",
+      "type": "boolean"
+     },
+     "plus": {
+      "description": "Added minutes",
+      "maximum": 30,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "scorer": {
+      "description": "Scorer name; empty clears it",
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "goalId"
+    ],
+    "type": "object"
+   },
+   "name": "goal_edit"
+  },
+  {
+   "description": "End the live period: half time, full time or the extra-time breaks.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "period_end"
+  },
+  {
+   "description": "Show the added time board; 0 hides it. A new period clears it.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "minutes": {
+      "description": "Added minutes",
+      "maximum": 30,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "minutes"
+    ],
+    "type": "object"
+   },
+   "name": "added_set"
+  },
+  {
+   "description": "Raise or lower the added time board by whole minutes.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "by": {
+      "description": "Signed minutes",
+      "maximum": 30,
+      "minimum": -30,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "by"
+    ],
+    "type": "object"
+   },
+   "name": "added_adjust"
+  },
+  {
+   "description": "Swap home and away, with their scores, goals, shootout kicks and first leg.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "teams_swap"
+  },
+  {
+   "description": "Show goal scorers under the score bug.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "scorers_show"
+  },
+  {
+   "description": "Hide goal scorers under the score bug.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "scorers_hide"
+  },
+  {
+   "description": "Set the first-leg score so the overlay shows the aggregate.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "firstLeg": {
+      "description": "First-leg score H-A, from this match\u2019s home side",
+      "type": "string"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "firstLeg"
+    ],
+    "type": "object"
+   },
+   "name": "aggregate_set"
+  },
+  {
+   "description": "Remove the first-leg score and aggregate.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "aggregate_clear"
+  },
+  {
+   "description": "Freeze the clock and start a penalty shootout.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "first": {
+      "description": "Side taking the first kick (default home)",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "shootout_start"
+  },
+  {
+   "description": "Record the next kick; the side defaults to whoever is due.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "result": {
+      "description": "Kick result",
+      "enum": [
+       "scored",
+       "missed"
+      ],
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "side": {
+      "description": "Kicking side",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object"
+   },
+   "name": "shootout_kick"
+  },
+  {
+   "description": "Remove the last recorded kick.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "shootout_undo"
+  },
+  {
+   "description": "Change one side\u2019s numbered kick to scored or missed.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "kick": {
+      "description": "That side\u2019s kick number, from 1",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "result": {
+      "description": "Kick result",
+      "enum": [
+       "scored",
+       "missed"
+      ],
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "side": {
+      "description": "Kicking side",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "side",
+     "kick",
+     "result"
+    ],
+    "type": "object"
+   },
+   "name": "shootout_edit"
+  },
+  {
+   "description": "Delete one side\u2019s numbered kick.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "kick": {
+      "description": "That side\u2019s kick number, from 1",
+      "maximum": 50,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "side": {
+      "description": "Kicking side",
+      "enum": [
+       "home",
+       "away"
+      ],
+      "type": "string"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "side",
+     "kick"
+    ],
+    "type": "object"
+   },
+   "name": "shootout_remove"
+  },
+  {
+   "description": "Link the slot to an ESPN event for live goals and scorers.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "eventId": {
+      "description": "ESPN event id, 1 to 12 digits",
+      "type": "string"
+     },
+     "league": {
+      "description": "ESPN league slug, for example uefa.champions",
+      "type": "string"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "eventId",
+     "league"
+    ],
+    "type": "object"
+   },
+   "name": "live_link"
+  },
+  {
+   "description": "Stop following the linked ESPN event.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [],
+    "type": "object"
+   },
+   "name": "live_unlink"
+  },
+  {
+   "description": "Turn automatic goal and scorer updates from the linked event on or off.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     },
+     "state": {
+      "description": "on or off",
+      "enum": [
+       "on",
+       "off"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "state"
+    ],
+    "type": "object"
+   },
+   "name": "live_auto"
+  },
+  {
+   "description": "Delay live updates to match your stream delay.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "minutes": {
+      "description": "Delay in minutes",
+      "maximum": 10,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "requestId": {
+      "description": "Retry id, at most 121 characters",
+      "maxLength": 121,
+      "minLength": 1,
+      "type": "string"
+     },
+     "show": {
+      "description": "Show the installed app window after success (takes focus)",
+      "type": "boolean"
+     },
+     "slot": {
+      "description": "Match slot",
+      "enum": [
+       1,
+       2
+      ],
+      "type": "integer"
+     }
+    },
+    "required": [
+     "minutes"
+    ],
+    "type": "object"
+   },
+   "name": "live_delay"
+  }
+ ],
+ "cli": {
+  "backend-timeout": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "timeout",
+     "message": "Request timed out; it was not retried"
+    },
+    "ok": false
+   }
+  },
+  "bad-integer": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "Invalid --by"
+    },
+    "ok": false
+   }
+  },
+  "bad-slot": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "--slot must be 1 or 2"
+    },
+    "ok": false
+   }
+  },
+  "clock-adjust-not-live": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "not_applied",
+     "message": "No live period; use clock start --period"
+    },
+    "ok": false
+   }
+  },
+  "command-help": {
+   "exit": 0,
+   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only."
+  },
+  "fixture-list-json": {
+   "exit": 0,
+   "stdout": {
+    "ok": true,
+    "result": {
+     "date": "<volatile>",
+     "fixtures": [
+      {
+       "away": "Real Madrid",
+       "competition": "esp.1",
+       "home": "Barcelona",
+       "kickoff": "2026-11-27T20:00:00Z",
+       "pick": 1
+      }
+     ]
+    }
+   }
+  },
+  "fixture-load-missing": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "no_such_fixture",
+     "message": "No fixture at that number"
+    },
+    "ok": false
+   }
+  },
+  "goal-add-literal": {
+   "exit": 0,
+   "stdout": {
+    "ok": true,
+    "result": {
+     "addedMinutes": null,
+     "away": {
+      "code": "INT",
+      "id": "inter",
+      "name": "Inter"
+     },
+     "clock": "00:00",
+     "competitionId": "champions-league",
+     "firstLeg": null,
+     "goals": [
+      {
+       "id": "00000000-0000-0000-0000-000000000001",
+       "minute": "23'",
+       "ownGoal": false,
+       "penalty": false,
+       "scorer": "Fixture",
+       "side": "home"
+      }
+     ],
+     "home": {
+      "code": "RMA",
+      "id": "real-madrid",
+      "name": "Real Madrid"
+     },
+     "live": null,
+     "phase": "preMatch",
+     "score": [
+      1,
+      0
+     ],
+     "shootout": null,
+     "showScorers": null,
+     "slot": 1,
+     "visible": true
+    }
+   }
+  },
+  "goal-edit-bad-id": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "--goal-id wants a goal UUID from status"
+    },
+    "ok": false
+   }
+  },
+  "help": {
+   "exit": 0,
+   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nstatus: Report app version and both matches without launching.\nExample: scorebug status --json\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nshow: Put this slot on air.\nExample: scorebug show\nhide: Take this slot off air.\nExample: scorebug hide\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\ngoal add: Add one goal, then attach its scorer and minute.\n  --side <home|away>  Scoring side (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name\n  --own-goal  Own goal\n  --penalty  Penalty\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal add --side home --minute 23 --scorer \"Test\" --request-id g1\ngoal remove: Remove a goal by id or the latest on a side.\n  --goal-id <string>  Goal UUID\n  --side <home|away>  Scoring side\nExample: scorebug goal remove --side home\nclock start: Start a period or resume the current live period.\n  --period <firstHalf|secondHalf|extraFirst|extraSecond>  Period to start\nExample: scorebug clock start --period firstHalf\nclock stop: Pause the master clock.\nExample: scorebug clock stop\nclock adjust: Adjust the master clock by seconds or to cumulative mm:ss.\n  --by <integer>  Signed seconds\n  --to <string>  Cumulative mm:ss\nExample: scorebug clock adjust --by -5\nfixture list: List fixtures for a date and optional competition.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\nExample: scorebug fixture list --date today --competition ucl\nfixture load: Load a numbered fixture; refuses a live slot unless --force.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\n  --pick <integer>  1-based fixture number (required)\n  --force  Replace a live match\nExample: scorebug fixture load --date today --competition ucl --pick 1\ntheme list: List available themes and each slot\u2019s effective theme.\nExample: scorebug theme list\ntheme set: Set a theme override; default uses the competition\u2019s theme.\n  --id <string>  Theme id or default (required)\nExample: scorebug theme set --id nations-league\ngoal edit: Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.\n  --goal-id <string>  Goal UUID from status (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name; empty clears it\n  --own-goal  Mark as an own goal\n  --no-own-goal  Clear the own goal mark\n  --penalty  Mark as a penalty\n  --no-penalty  Clear the penalty mark\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal edit --goal-id <UUID> --minute 45 --plus 2 --scorer \"Mbapp\u00e9\"\nperiod end: End the live period: half time, full time or the extra-time breaks.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug period end\nadded set: Show the added time board; 0 hides it. A new period clears it.\n  --minutes <integer>  Added minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added set --minutes 4\nadded adjust: Raise or lower the added time board by whole minutes.\n  --by <integer>  Signed minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added adjust --by 1\nteams swap: Swap home and away, with their scores, goals, shootout kicks and first leg.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug teams swap\nscorers show: Show goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers show\nscorers hide: Hide goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers hide\naggregate set: Set the first-leg score so the overlay shows the aggregate.\n  --first-leg <string>  First-leg score H-A, from this match\u2019s home side (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate set --first-leg 2-1\naggregate clear: Remove the first-leg score and aggregate.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate clear\nshootout start: Freeze the clock and start a penalty shootout.\n  --first <home|away>  Side taking the first kick (default home)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout start --first away\nshootout kick: Record the next kick; the side defaults to whoever is due.\n  --result <scored|missed>  Kick result (required)\n  --side <home|away>  Kicking side\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout kick --result scored\nshootout undo: Remove the last recorded kick.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout undo\nshootout edit: Change one side\u2019s numbered kick to scored or missed.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --result <scored|missed>  Kick result (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout edit --side home --kick 2 --result missed\nshootout remove: Delete one side\u2019s numbered kick.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout remove --side away --kick 3\nlive link: Link the slot to an ESPN event for live goals and scorers.\n  --event-id <string>  ESPN event id, 1 to 12 digits (required)\n  --league <string>  ESPN league slug, for example uefa.champions (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live link --event-id 704512 --league uefa.champions\nlive unlink: Stop following the linked ESPN event.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live unlink\nlive auto: Turn automatic goal and scorer updates from the linked event on or off.\n  --state <on|off>  on or off (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live auto --state on\nlive delay: Delay live updates to match your stream delay.\n  --minutes <integer>  Delay in minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live delay --minutes 1\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only."
+  },
+  "manifest": {
+   "exit": 0,
+   "stdout": {
+    "name": "scorebug",
+    "tools": [
+     {
+      "description": "Report app version and both matches without launching.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "status"
+     },
+     {
+      "description": "Resolve clubs and set up a match; resets score unless --keep-score.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "away": {
+         "description": "Away club name",
+         "type": "string"
+        },
+        "competition": {
+         "description": "Competition name or id",
+         "type": "string"
+        },
+        "dryRun": {
+         "description": "Resolve without changing anything",
+         "type": "boolean"
+        },
+        "firstLeg": {
+         "description": "First-leg score H-A",
+         "type": "string"
+        },
+        "force": {
+         "description": "Accept weak club matches or replace a live match",
+         "type": "boolean"
+        },
+        "home": {
+         "description": "Home club name",
+         "type": "string"
+        },
+        "keepScore": {
+         "description": "Keep score and phase",
+         "type": "boolean"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "match_set"
+     },
+     {
+      "description": "Put this slot on air.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "show"
+     },
+     {
+      "description": "Take this slot off air.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "hide"
+     },
+     {
+      "description": "Reset the match, retaining teams, competition and first leg.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        },
+        "yes": {
+         "description": "Required confirmation",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "yes"
+       ],
+       "type": "object"
+      },
+      "name": "reset"
+     },
+     {
+      "description": "Add one goal, then attach its scorer and minute.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "minute": {
+         "description": "Goal minute",
+         "maximum": 130,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "ownGoal": {
+         "description": "Own goal",
+         "type": "boolean"
+        },
+        "penalty": {
+         "description": "Penalty",
+         "type": "boolean"
+        },
+        "plus": {
+         "description": "Added minutes",
+         "maximum": 30,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "scorer": {
+         "description": "Scorer name",
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "side": {
+         "description": "Scoring side",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "side"
+       ],
+       "type": "object"
+      },
+      "name": "goal_add"
+     },
+     {
+      "description": "Remove a goal by id or the latest on a side.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "goalId": {
+         "description": "Goal UUID",
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "side": {
+         "description": "Scoring side",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "goal_remove"
+     },
+     {
+      "description": "Start a period or resume the current live period.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "period": {
+         "description": "Period to start",
+         "enum": [
+          "firstHalf",
+          "secondHalf",
+          "extraFirst",
+          "extraSecond"
+         ],
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "clock_start"
+     },
+     {
+      "description": "Pause the master clock.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "clock_stop"
+     },
+     {
+      "description": "Adjust the master clock by seconds or to cumulative mm:ss.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "by": {
+         "description": "Signed seconds",
+         "maximum": 10000,
+         "minimum": -10000,
+         "type": "integer"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        },
+        "to": {
+         "description": "Cumulative mm:ss",
+         "type": "string"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "clock_adjust"
+     },
+     {
+      "description": "List fixtures for a date and optional competition.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "competition": {
+         "description": "Competition name or id",
+         "type": "string"
+        },
+        "date": "<volatile>",
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "fixture_list"
+     },
+     {
+      "description": "Load a numbered fixture; refuses a live slot unless --force.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "competition": {
+         "description": "Competition name or id",
+         "type": "string"
+        },
+        "date": "<volatile>",
+        "force": {
+         "description": "Replace a live match",
+         "type": "boolean"
+        },
+        "pick": {
+         "description": "1-based fixture number",
+         "minimum": 1,
+         "type": "integer"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "pick"
+       ],
+       "type": "object"
+      },
+      "name": "fixture_load"
+     },
+     {
+      "description": "List available themes and each slot\u2019s effective theme.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "theme_list"
+     },
+     {
+      "description": "Set a theme override; default uses the competition\u2019s theme.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "description": "Theme id or default",
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "id"
+       ],
+       "type": "object"
+      },
+      "name": "theme_set"
+     },
+     {
+      "description": "Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "goalId": {
+         "description": "Goal UUID from status",
+         "type": "string"
+        },
+        "minute": {
+         "description": "Goal minute",
+         "maximum": 130,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "noOwnGoal": {
+         "description": "Clear the own goal mark",
+         "type": "boolean"
+        },
+        "noPenalty": {
+         "description": "Clear the penalty mark",
+         "type": "boolean"
+        },
+        "ownGoal": {
+         "description": "Mark as an own goal",
+         "type": "boolean"
+        },
+        "penalty": {
+         "description": "Mark as a penalty",
+         "type": "boolean"
+        },
+        "plus": {
+         "description": "Added minutes",
+         "maximum": 30,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "scorer": {
+         "description": "Scorer name; empty clears it",
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "goalId"
+       ],
+       "type": "object"
+      },
+      "name": "goal_edit"
+     },
+     {
+      "description": "End the live period: half time, full time or the extra-time breaks.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "period_end"
+     },
+     {
+      "description": "Show the added time board; 0 hides it. A new period clears it.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "minutes": {
+         "description": "Added minutes",
+         "maximum": 30,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "minutes"
+       ],
+       "type": "object"
+      },
+      "name": "added_set"
+     },
+     {
+      "description": "Raise or lower the added time board by whole minutes.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "by": {
+         "description": "Signed minutes",
+         "maximum": 30,
+         "minimum": -30,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "by"
+       ],
+       "type": "object"
+      },
+      "name": "added_adjust"
+     },
+     {
+      "description": "Swap home and away, with their scores, goals, shootout kicks and first leg.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "teams_swap"
+     },
+     {
+      "description": "Show goal scorers under the score bug.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "scorers_show"
+     },
+     {
+      "description": "Hide goal scorers under the score bug.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "scorers_hide"
+     },
+     {
+      "description": "Set the first-leg score so the overlay shows the aggregate.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "firstLeg": {
+         "description": "First-leg score H-A, from this match\u2019s home side",
+         "type": "string"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "firstLeg"
+       ],
+       "type": "object"
+      },
+      "name": "aggregate_set"
+     },
+     {
+      "description": "Remove the first-leg score and aggregate.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "aggregate_clear"
+     },
+     {
+      "description": "Freeze the clock and start a penalty shootout.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "first": {
+         "description": "Side taking the first kick (default home)",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "shootout_start"
+     },
+     {
+      "description": "Record the next kick; the side defaults to whoever is due.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "result": {
+         "description": "Kick result",
+         "enum": [
+          "scored",
+          "missed"
+         ],
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "side": {
+         "description": "Kicking side",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "result"
+       ],
+       "type": "object"
+      },
+      "name": "shootout_kick"
+     },
+     {
+      "description": "Remove the last recorded kick.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "shootout_undo"
+     },
+     {
+      "description": "Change one side\u2019s numbered kick to scored or missed.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "kick": {
+         "description": "That side\u2019s kick number, from 1",
+         "maximum": 50,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "result": {
+         "description": "Kick result",
+         "enum": [
+          "scored",
+          "missed"
+         ],
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "side": {
+         "description": "Kicking side",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "side",
+        "kick",
+        "result"
+       ],
+       "type": "object"
+      },
+      "name": "shootout_edit"
+     },
+     {
+      "description": "Delete one side\u2019s numbered kick.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "kick": {
+         "description": "That side\u2019s kick number, from 1",
+         "maximum": 50,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "side": {
+         "description": "Kicking side",
+         "enum": [
+          "home",
+          "away"
+         ],
+         "type": "string"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "side",
+        "kick"
+       ],
+       "type": "object"
+      },
+      "name": "shootout_remove"
+     },
+     {
+      "description": "Link the slot to an ESPN event for live goals and scorers.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "eventId": {
+         "description": "ESPN event id, 1 to 12 digits",
+         "type": "string"
+        },
+        "league": {
+         "description": "ESPN league slug, for example uefa.champions",
+         "type": "string"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "eventId",
+        "league"
+       ],
+       "type": "object"
+      },
+      "name": "live_link"
+     },
+     {
+      "description": "Stop following the linked ESPN event.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [],
+       "type": "object"
+      },
+      "name": "live_unlink"
+     },
+     {
+      "description": "Turn automatic goal and scorer updates from the linked event on or off.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        },
+        "state": {
+         "description": "on or off",
+         "enum": [
+          "on",
+          "off"
+         ],
+         "type": "string"
+        }
+       },
+       "required": [
+        "state"
+       ],
+       "type": "object"
+      },
+      "name": "live_auto"
+     },
+     {
+      "description": "Delay live updates to match your stream delay.",
+      "inputSchema": {
+       "additionalProperties": false,
+       "properties": {
+        "minutes": {
+         "description": "Delay in minutes",
+         "maximum": 10,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "requestId": {
+         "description": "Retry id, at most 121 characters",
+         "maxLength": 121,
+         "minLength": 1,
+         "type": "string"
+        },
+        "show": {
+         "description": "Show the installed app window after success (takes focus)",
+         "type": "boolean"
+        },
+        "slot": {
+         "description": "Match slot",
+         "enum": [
+          1,
+          2
+         ],
+         "type": "integer"
+        }
+       },
+       "required": [
+        "minutes"
+       ],
+       "type": "object"
+      },
+      "name": "live_delay"
+     }
+    ],
+    "version": "<volatile>"
+   }
+  },
+  "match-set-weak": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "weak_match",
+     "message": "Weak match for Qqqq: Real Madrid; use --force after checking"
+    },
+    "ok": false
+   }
+  },
+  "no-arguments": {
+   "exit": 2,
+   "stdout": ""
+  },
+  "offline-show": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "not_running",
+     "message": "Scorebug is not answering on port 65247"
+    },
+    "ok": false
+   }
+  },
+  "offline-status": {
+   "exit": 0,
+   "stdout": {
+    "ok": true,
+    "result": {
+     "port": "<volatile>",
+     "running": false
+    }
+   }
+  },
+  "offline-theme-list": {
+   "exit": 1,
+   "stdout": {
+    "error": {
+     "code": "not_running",
+     "message": "Scorebug is not answering on port 65247"
+    },
+    "ok": false
+   }
+  },
+  "reset-unconfirmed": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "--yes is required"
+    },
+    "ok": false
+   }
+  },
+  "show-flag-off-default-port": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "--show targets the installed app on port 8600 only"
+    },
+    "ok": false
+   }
+  },
+  "show-slot-2": {
+   "exit": 0,
+   "stdout": {
+    "ok": true,
+    "result": {
+     "addedMinutes": null,
+     "away": {
+      "code": "RMA",
+      "id": "real-madrid",
+      "name": "Real Madrid"
+     },
+     "clock": "00:00",
+     "competitionId": "la-liga",
+     "firstLeg": null,
+     "goals": [],
+     "home": {
+      "code": "BAR",
+      "id": "barcelona",
+      "name": "Barcelona"
+     },
+     "live": null,
+     "phase": "preMatch",
+     "score": [
+      0,
+      0
+     ],
+     "shootout": null,
+     "showScorers": null,
+     "slot": 2,
+     "visible": true
+    }
+   }
+  },
+  "skill-fixture-list": {
+   "exit": 0,
+   "stdout": {
+    "date": "<volatile>",
+    "fixtures": [
+     {
+      "away": "Real Madrid",
+      "competition": "esp.1",
+      "home": "Barcelona",
+      "kickoff": "2026-11-27T20:00:00Z",
+      "pick": 1
+     }
+    ]
+   }
+  },
+  "skill-fixture-load": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "clock": "00:00",
+    "competitionId": "la-liga",
+    "firstLeg": null,
+    "goals": [],
+    "home": {
+     "code": "BAR",
+     "id": "barcelona",
+     "name": "Barcelona"
+    },
+    "live": {
+     "auto": null,
+     "delayMinutes": null,
+     "eventId": "704512",
+     "league": "esp.1",
+     "notice": null
+    },
+    "phase": "preMatch",
+    "score": [
+     0,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 1,
+    "visible": false
+   }
+  },
+  "skill-hide": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "INT",
+     "id": "inter",
+     "name": "Inter"
+    },
+    "clock": "00:00",
+    "competitionId": "champions-league",
+    "firstLeg": null,
+    "goals": [
+     {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "minute": "23'",
+      "ownGoal": false,
+      "penalty": false,
+      "scorer": "Fixture",
+      "side": "home"
+     }
+    ],
+    "home": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "live": null,
+    "phase": "preMatch",
+    "score": [
+     1,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 1,
+    "visible": true
+   }
+  },
+  "skill-match-set": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "INT",
+     "id": "inter",
+     "name": "Inter"
+    },
+    "clock": "00:00",
+    "competitionId": "champions-league",
+    "firstLeg": null,
+    "goals": [
+     {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "minute": "23'",
+      "ownGoal": false,
+      "penalty": false,
+      "scorer": "Fixture",
+      "side": "home"
+     }
+    ],
+    "home": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "live": null,
+    "phase": "preMatch",
+    "score": [
+     1,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 1,
+    "visible": false
+   }
+  },
+  "skill-match-set-dry-run": {
+   "exit": 0,
+   "stdout": {
+    "away": {
+     "code": "INT",
+     "id": "inter",
+     "name": "Inter"
+    },
+    "competitionId": "champions-league",
+    "dryRun": true,
+    "home": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    }
+   }
+  },
+  "skill-match-set-keep": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "clock": "00:00",
+    "competitionId": "la-liga",
+    "firstLeg": null,
+    "goals": [],
+    "home": {
+     "code": "BAR",
+     "id": "barcelona",
+     "name": "Barcelona"
+    },
+    "live": null,
+    "phase": "preMatch",
+    "score": [
+     0,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 2,
+    "visible": false
+   }
+  },
+  "skill-reset": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "INT",
+     "id": "inter",
+     "name": "Inter"
+    },
+    "clock": "00:00",
+    "competitionId": "champions-league",
+    "firstLeg": null,
+    "goals": [
+     {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "minute": "23'",
+      "ownGoal": false,
+      "penalty": false,
+      "scorer": "Fixture",
+      "side": "home"
+     }
+    ],
+    "home": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "live": null,
+    "phase": "preMatch",
+    "score": [
+     1,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 1,
+    "visible": true
+   }
+  },
+  "skill-show": {
+   "exit": 0,
+   "stdout": {
+    "addedMinutes": null,
+    "away": {
+     "code": "INT",
+     "id": "inter",
+     "name": "Inter"
+    },
+    "clock": "00:00",
+    "competitionId": "champions-league",
+    "firstLeg": null,
+    "goals": [
+     {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "minute": "23'",
+      "ownGoal": false,
+      "penalty": false,
+      "scorer": "Fixture",
+      "side": "home"
+     }
+    ],
+    "home": {
+     "code": "RMA",
+     "id": "real-madrid",
+     "name": "Real Madrid"
+    },
+    "live": null,
+    "phase": "preMatch",
+    "score": [
+     1,
+     0
+    ],
+    "shootout": null,
+    "showScorers": null,
+    "slot": 1,
+    "visible": true
+   }
+  },
+  "skill-status": {
+   "exit": 0,
+   "stdout": {
+    "ok": true,
+    "result": {
+     "matches": [
+      {
+       "addedMinutes": null,
+       "away": {
+        "code": "INT",
+        "id": "inter",
+        "name": "Inter"
+       },
+       "clock": "00:00",
+       "competitionId": "champions-league",
+       "firstLeg": null,
+       "goals": [
+        {
+         "id": "00000000-0000-0000-0000-000000000001",
+         "minute": "23'",
+         "ownGoal": false,
+         "penalty": false,
+         "scorer": "Fixture",
+         "side": "home"
+        }
+       ],
+       "home": {
+        "code": "RMA",
+        "id": "real-madrid",
+        "name": "Real Madrid"
+       },
+       "live": null,
+       "phase": "preMatch",
+       "score": [
+        1,
+        0
+       ],
+       "shootout": null,
+       "showScorers": null,
+       "slot": 1,
+       "visible": false
+      },
+      {
+       "addedMinutes": null,
+       "away": {
+        "code": "RMA",
+        "id": "real-madrid",
+        "name": "Real Madrid"
+       },
+       "clock": "00:00",
+       "competitionId": "la-liga",
+       "firstLeg": null,
+       "goals": [],
+       "home": {
+        "code": "BAR",
+        "id": "barcelona",
+        "name": "Barcelona"
+       },
+       "live": null,
+       "phase": "preMatch",
+       "score": [
+        0,
+        0
+       ],
+       "shootout": null,
+       "showScorers": null,
+       "slot": 2,
+       "visible": false
+      }
+     ],
+     "port": "<volatile>",
+     "running": true,
+     "version": "<volatile>"
+    }
+   }
+  },
+  "status-text": {
+   "exit": 0,
+   "stdout": "Slot 1: Real Madrid 1\u20130 Inter \u00b7 preMatch 00:00\nSlot 2: Barcelona 0\u20130 Real Madrid \u00b7 preMatch 00:00"
+  },
+  "unknown-command": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "Choose a command; see scorebug --help"
+    },
+    "ok": false
+   }
+  },
+  "unknown-flag": {
+   "exit": 2,
+   "stdout": {
+    "error": {
+     "code": "usage",
+     "message": "Unknown option '--nope'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"--nope\""
+    },
+    "ok": false
+   }
+  }
+ },
+ "fallback": "2025-06-18",
+ "harness_sha256": "c8445ee7be0679716fe90224a1cb3ca4e4be3a8b76c0f5c6a9168283ccc1ad58",
+ "legacy": {
+  "2025-06-18": {
+   "1": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "scorebug",
+      "version": "<version>"
+     }
+    }
+   },
+   "10": {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "matches": [
+          {
+           "addedMinutes": null,
+           "away": {
+            "code": "INT",
+            "id": "inter",
+            "name": "Inter"
+           },
+           "clock": "00:00",
+           "competitionId": "champions-league",
+           "firstLeg": null,
+           "goals": [
+            {
+             "id": "00000000-0000-0000-0000-000000000001",
+             "minute": "23'",
+             "ownGoal": false,
+             "penalty": false,
+             "scorer": "Fixture",
+             "side": "home"
+            }
+           ],
+           "home": {
+            "code": "RMA",
+            "id": "real-madrid",
+            "name": "Real Madrid"
+           },
+           "live": null,
+           "phase": "preMatch",
+           "score": [
+            1,
+            0
+           ],
+           "shootout": null,
+           "showScorers": null,
+           "slot": 1,
+           "visible": false
+          },
+          {
+           "addedMinutes": null,
+           "away": {
+            "code": "RMA",
+            "id": "real-madrid",
+            "name": "Real Madrid"
+           },
+           "clock": "00:00",
+           "competitionId": "la-liga",
+           "firstLeg": null,
+           "goals": [],
+           "home": {
+            "code": "BAR",
+            "id": "barcelona",
+            "name": "Barcelona"
+           },
+           "live": null,
+           "phase": "preMatch",
+           "score": [
+            0,
+            0
+           ],
+           "shootout": null,
+           "showScorers": null,
+           "slot": 2,
+           "visible": false
+          }
+         ],
+         "port": "<volatile>",
+         "running": true,
+         "version": "<volatile>"
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "11": {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "INT",
+          "id": "inter",
+          "name": "Inter"
+         },
+         "clock": "00:00",
+         "competitionId": "champions-league",
+         "firstLeg": null,
+         "goals": [
+          {
+           "id": "00000000-0000-0000-0000-000000000001",
+           "minute": "23'",
+           "ownGoal": false,
+           "penalty": false,
+           "scorer": "Fixture",
+           "side": "home"
+          }
+         ],
+         "home": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "live": null,
+         "phase": "preMatch",
+         "score": [
+          1,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 1,
+         "visible": true
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "12": {
+    "id": 12,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "away": {
+          "code": "INT",
+          "id": "inter",
+          "name": "Inter"
+         },
+         "competitionId": "champions-league",
+         "dryRun": true,
+         "home": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         }
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "13": {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "clock": "00:00",
+         "competitionId": "la-liga",
+         "firstLeg": null,
+         "goals": [],
+         "home": {
+          "code": "BAR",
+          "id": "barcelona",
+          "name": "Barcelona"
+         },
+         "live": {
+          "auto": null,
+          "delayMinutes": null,
+          "eventId": "704512",
+          "league": "esp.1",
+          "notice": null
+         },
+         "phase": "preMatch",
+         "score": [
+          0,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 1,
+         "visible": false
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "14": {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "clock": "00:00",
+         "competitionId": "la-liga",
+         "firstLeg": null,
+         "goals": [],
+         "home": {
+          "code": "BAR",
+          "id": "barcelona",
+          "name": "Barcelona"
+         },
+         "live": null,
+         "phase": "preMatch",
+         "score": [
+          0,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 2,
+         "visible": true
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "15": {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "error": {
+         "code": "usage",
+         "message": "--yes is required"
+        },
+        "ok": false
+       },
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   "2": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "tools": [
+      {
+       "description": "Report app version and both matches without launching.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "status"
+      },
+      {
+       "description": "Resolve clubs and set up a match; resets score unless --keep-score.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "away": {
+          "description": "Away club name",
+          "type": "string"
+         },
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "dryRun": {
+          "description": "Resolve without changing anything",
+          "type": "boolean"
+         },
+         "firstLeg": {
+          "description": "First-leg score H-A",
+          "type": "string"
+         },
+         "force": {
+          "description": "Accept weak club matches or replace a live match",
+          "type": "boolean"
+         },
+         "home": {
+          "description": "Home club name",
+          "type": "string"
+         },
+         "keepScore": {
+          "description": "Keep score and phase",
+          "type": "boolean"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "match_set"
+      },
+      {
+       "description": "Put this slot on air.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "show"
+      },
+      {
+       "description": "Take this slot off air.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "hide"
+      },
+      {
+       "description": "Reset the match, retaining teams, competition and first leg.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "yes": {
+          "description": "Required confirmation",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "yes"
+        ],
+        "type": "object"
+       },
+       "name": "reset"
+      },
+      {
+       "description": "Add one goal, then attach its scorer and minute.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minute": {
+          "description": "Goal minute",
+          "maximum": 130,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "ownGoal": {
+          "description": "Own goal",
+          "type": "boolean"
+         },
+         "penalty": {
+          "description": "Penalty",
+          "type": "boolean"
+         },
+         "plus": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "scorer": {
+          "description": "Scorer name",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Scoring side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side"
+        ],
+        "type": "object"
+       },
+       "name": "goal_add"
+      },
+      {
+       "description": "Remove a goal by id or the latest on a side.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "goalId": {
+          "description": "Goal UUID",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Scoring side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "goal_remove"
+      },
+      {
+       "description": "Start a period or resume the current live period.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "period": {
+          "description": "Period to start",
+          "enum": [
+           "firstHalf",
+           "secondHalf",
+           "extraFirst",
+           "extraSecond"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_start"
+      },
+      {
+       "description": "Pause the master clock.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_stop"
+      },
+      {
+       "description": "Adjust the master clock by seconds or to cumulative mm:ss.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "by": {
+          "description": "Signed seconds",
+          "maximum": 10000,
+          "minimum": -10000,
+          "type": "integer"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "to": {
+          "description": "Cumulative mm:ss",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_adjust"
+      },
+      {
+       "description": "List fixtures for a date and optional competition.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "date": "<volatile>",
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "fixture_list"
+      },
+      {
+       "description": "Load a numbered fixture; refuses a live slot unless --force.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "date": "<volatile>",
+         "force": {
+          "description": "Replace a live match",
+          "type": "boolean"
+         },
+         "pick": {
+          "description": "1-based fixture number",
+          "minimum": 1,
+          "type": "integer"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "pick"
+        ],
+        "type": "object"
+       },
+       "name": "fixture_load"
+      },
+      {
+       "description": "List available themes and each slot\u2019s effective theme.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "theme_list"
+      },
+      {
+       "description": "Set a theme override; default uses the competition\u2019s theme.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "Theme id or default",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "type": "object"
+       },
+       "name": "theme_set"
+      },
+      {
+       "description": "Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "goalId": {
+          "description": "Goal UUID from status",
+          "type": "string"
+         },
+         "minute": {
+          "description": "Goal minute",
+          "maximum": 130,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "noOwnGoal": {
+          "description": "Clear the own goal mark",
+          "type": "boolean"
+         },
+         "noPenalty": {
+          "description": "Clear the penalty mark",
+          "type": "boolean"
+         },
+         "ownGoal": {
+          "description": "Mark as an own goal",
+          "type": "boolean"
+         },
+         "penalty": {
+          "description": "Mark as a penalty",
+          "type": "boolean"
+         },
+         "plus": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "scorer": {
+          "description": "Scorer name; empty clears it",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "goalId"
+        ],
+        "type": "object"
+       },
+       "name": "goal_edit"
+      },
+      {
+       "description": "End the live period: half time, full time or the extra-time breaks.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "period_end"
+      },
+      {
+       "description": "Show the added time board; 0 hides it. A new period clears it.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "minutes"
+        ],
+        "type": "object"
+       },
+       "name": "added_set"
+      },
+      {
+       "description": "Raise or lower the added time board by whole minutes.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "by": {
+          "description": "Signed minutes",
+          "maximum": 30,
+          "minimum": -30,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "by"
+        ],
+        "type": "object"
+       },
+       "name": "added_adjust"
+      },
+      {
+       "description": "Swap home and away, with their scores, goals, shootout kicks and first leg.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "teams_swap"
+      },
+      {
+       "description": "Show goal scorers under the score bug.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "scorers_show"
+      },
+      {
+       "description": "Hide goal scorers under the score bug.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "scorers_hide"
+      },
+      {
+       "description": "Set the first-leg score so the overlay shows the aggregate.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "firstLeg": {
+          "description": "First-leg score H-A, from this match\u2019s home side",
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "firstLeg"
+        ],
+        "type": "object"
+       },
+       "name": "aggregate_set"
+      },
+      {
+       "description": "Remove the first-leg score and aggregate.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "aggregate_clear"
+      },
+      {
+       "description": "Freeze the clock and start a penalty shootout.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "first": {
+          "description": "Side taking the first kick (default home)",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "shootout_start"
+      },
+      {
+       "description": "Record the next kick; the side defaults to whoever is due.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "result": {
+          "description": "Kick result",
+          "enum": [
+           "scored",
+           "missed"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "result"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_kick"
+      },
+      {
+       "description": "Remove the last recorded kick.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "shootout_undo"
+      },
+      {
+       "description": "Change one side\u2019s numbered kick to scored or missed.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kick": {
+          "description": "That side\u2019s kick number, from 1",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "result": {
+          "description": "Kick result",
+          "enum": [
+           "scored",
+           "missed"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side",
+         "kick",
+         "result"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_edit"
+      },
+      {
+       "description": "Delete one side\u2019s numbered kick.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kick": {
+          "description": "That side\u2019s kick number, from 1",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side",
+         "kick"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_remove"
+      },
+      {
+       "description": "Link the slot to an ESPN event for live goals and scorers.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "eventId": {
+          "description": "ESPN event id, 1 to 12 digits",
+          "type": "string"
+         },
+         "league": {
+          "description": "ESPN league slug, for example uefa.champions",
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "eventId",
+         "league"
+        ],
+        "type": "object"
+       },
+       "name": "live_link"
+      },
+      {
+       "description": "Stop following the linked ESPN event.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "live_unlink"
+      },
+      {
+       "description": "Turn automatic goal and scorer updates from the linked event on or off.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "state": {
+          "description": "on or off",
+          "enum": [
+           "on",
+           "off"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "type": "object"
+       },
+       "name": "live_auto"
+      },
+      {
+       "description": "Delay live updates to match your stream delay.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "description": "Delay in minutes",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "minutes"
+        ],
+        "type": "object"
+       },
+       "name": "live_delay"
+      }
+     ]
+    }
+   },
+   "3": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {}
+   },
+   "4": {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "date": "<volatile>",
+         "fixtures": [
+          {
+           "away": "Real Madrid",
+           "competition": "esp.1",
+           "home": "Barcelona",
+           "kickoff": "2026-11-27T20:00:00Z",
+           "pick": 1
+          }
+         ]
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "5": {
+    "error": {
+     "code": -32602,
+     "message": "Invalid argument by"
+    },
+    "id": 5,
+    "jsonrpc": "2.0"
+   },
+   "6": {
+    "error": {
+     "code": -32602,
+     "message": "Unknown tool or invalid arguments"
+    },
+    "id": 6,
+    "jsonrpc": "2.0"
+   },
+   "7": {
+    "error": {
+     "code": -32601,
+     "message": "Method not found"
+    },
+    "id": 7,
+    "jsonrpc": "2.0"
+   }
+  },
+  "2025-11-25": {
+   "1": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "protocolVersion": "2025-06-18",
+     "serverInfo": {
+      "name": "scorebug",
+      "version": "<version>"
+     }
+    }
+   },
+   "10": {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "matches": [
+          {
+           "addedMinutes": null,
+           "away": {
+            "code": "INT",
+            "id": "inter",
+            "name": "Inter"
+           },
+           "clock": "00:00",
+           "competitionId": "champions-league",
+           "firstLeg": null,
+           "goals": [
+            {
+             "id": "00000000-0000-0000-0000-000000000001",
+             "minute": "23'",
+             "ownGoal": false,
+             "penalty": false,
+             "scorer": "Fixture",
+             "side": "home"
+            }
+           ],
+           "home": {
+            "code": "RMA",
+            "id": "real-madrid",
+            "name": "Real Madrid"
+           },
+           "live": null,
+           "phase": "preMatch",
+           "score": [
+            1,
+            0
+           ],
+           "shootout": null,
+           "showScorers": null,
+           "slot": 1,
+           "visible": false
+          },
+          {
+           "addedMinutes": null,
+           "away": {
+            "code": "RMA",
+            "id": "real-madrid",
+            "name": "Real Madrid"
+           },
+           "clock": "00:00",
+           "competitionId": "la-liga",
+           "firstLeg": null,
+           "goals": [],
+           "home": {
+            "code": "BAR",
+            "id": "barcelona",
+            "name": "Barcelona"
+           },
+           "live": null,
+           "phase": "preMatch",
+           "score": [
+            0,
+            0
+           ],
+           "shootout": null,
+           "showScorers": null,
+           "slot": 2,
+           "visible": false
+          }
+         ],
+         "port": "<volatile>",
+         "running": true,
+         "version": "<volatile>"
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "11": {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "INT",
+          "id": "inter",
+          "name": "Inter"
+         },
+         "clock": "00:00",
+         "competitionId": "champions-league",
+         "firstLeg": null,
+         "goals": [
+          {
+           "id": "00000000-0000-0000-0000-000000000001",
+           "minute": "23'",
+           "ownGoal": false,
+           "penalty": false,
+           "scorer": "Fixture",
+           "side": "home"
+          }
+         ],
+         "home": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "live": null,
+         "phase": "preMatch",
+         "score": [
+          1,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 1,
+         "visible": true
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "12": {
+    "id": 12,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "away": {
+          "code": "INT",
+          "id": "inter",
+          "name": "Inter"
+         },
+         "competitionId": "champions-league",
+         "dryRun": true,
+         "home": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         }
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "13": {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "clock": "00:00",
+         "competitionId": "la-liga",
+         "firstLeg": null,
+         "goals": [],
+         "home": {
+          "code": "BAR",
+          "id": "barcelona",
+          "name": "Barcelona"
+         },
+         "live": {
+          "auto": null,
+          "delayMinutes": null,
+          "eventId": "704512",
+          "league": "esp.1",
+          "notice": null
+         },
+         "phase": "preMatch",
+         "score": [
+          0,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 1,
+         "visible": false
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "14": {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "addedMinutes": null,
+         "away": {
+          "code": "RMA",
+          "id": "real-madrid",
+          "name": "Real Madrid"
+         },
+         "clock": "00:00",
+         "competitionId": "la-liga",
+         "firstLeg": null,
+         "goals": [],
+         "home": {
+          "code": "BAR",
+          "id": "barcelona",
+          "name": "Barcelona"
+         },
+         "live": null,
+         "phase": "preMatch",
+         "score": [
+          0,
+          0
+         ],
+         "shootout": null,
+         "showScorers": null,
+         "slot": 2,
+         "visible": true
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "15": {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "error": {
+         "code": "usage",
+         "message": "--yes is required"
+        },
+        "ok": false
+       },
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   "2": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "tools": [
+      {
+       "description": "Report app version and both matches without launching.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "status"
+      },
+      {
+       "description": "Resolve clubs and set up a match; resets score unless --keep-score.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "away": {
+          "description": "Away club name",
+          "type": "string"
+         },
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "dryRun": {
+          "description": "Resolve without changing anything",
+          "type": "boolean"
+         },
+         "firstLeg": {
+          "description": "First-leg score H-A",
+          "type": "string"
+         },
+         "force": {
+          "description": "Accept weak club matches or replace a live match",
+          "type": "boolean"
+         },
+         "home": {
+          "description": "Home club name",
+          "type": "string"
+         },
+         "keepScore": {
+          "description": "Keep score and phase",
+          "type": "boolean"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "match_set"
+      },
+      {
+       "description": "Put this slot on air.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "show"
+      },
+      {
+       "description": "Take this slot off air.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "hide"
+      },
+      {
+       "description": "Reset the match, retaining teams, competition and first leg.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "yes": {
+          "description": "Required confirmation",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "yes"
+        ],
+        "type": "object"
+       },
+       "name": "reset"
+      },
+      {
+       "description": "Add one goal, then attach its scorer and minute.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minute": {
+          "description": "Goal minute",
+          "maximum": 130,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "ownGoal": {
+          "description": "Own goal",
+          "type": "boolean"
+         },
+         "penalty": {
+          "description": "Penalty",
+          "type": "boolean"
+         },
+         "plus": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "scorer": {
+          "description": "Scorer name",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Scoring side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side"
+        ],
+        "type": "object"
+       },
+       "name": "goal_add"
+      },
+      {
+       "description": "Remove a goal by id or the latest on a side.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "goalId": {
+          "description": "Goal UUID",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Scoring side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "goal_remove"
+      },
+      {
+       "description": "Start a period or resume the current live period.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "period": {
+          "description": "Period to start",
+          "enum": [
+           "firstHalf",
+           "secondHalf",
+           "extraFirst",
+           "extraSecond"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_start"
+      },
+      {
+       "description": "Pause the master clock.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_stop"
+      },
+      {
+       "description": "Adjust the master clock by seconds or to cumulative mm:ss.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "by": {
+          "description": "Signed seconds",
+          "maximum": 10000,
+          "minimum": -10000,
+          "type": "integer"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "to": {
+          "description": "Cumulative mm:ss",
+          "type": "string"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "clock_adjust"
+      },
+      {
+       "description": "List fixtures for a date and optional competition.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "date": "<volatile>",
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "fixture_list"
+      },
+      {
+       "description": "Load a numbered fixture; refuses a live slot unless --force.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "competition": {
+          "description": "Competition name or id",
+          "type": "string"
+         },
+         "date": "<volatile>",
+         "force": {
+          "description": "Replace a live match",
+          "type": "boolean"
+         },
+         "pick": {
+          "description": "1-based fixture number",
+          "minimum": 1,
+          "type": "integer"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "pick"
+        ],
+        "type": "object"
+       },
+       "name": "fixture_load"
+      },
+      {
+       "description": "List available themes and each slot\u2019s effective theme.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "theme_list"
+      },
+      {
+       "description": "Set a theme override; default uses the competition\u2019s theme.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "Theme id or default",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "type": "object"
+       },
+       "name": "theme_set"
+      },
+      {
+       "description": "Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "goalId": {
+          "description": "Goal UUID from status",
+          "type": "string"
+         },
+         "minute": {
+          "description": "Goal minute",
+          "maximum": 130,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "noOwnGoal": {
+          "description": "Clear the own goal mark",
+          "type": "boolean"
+         },
+         "noPenalty": {
+          "description": "Clear the penalty mark",
+          "type": "boolean"
+         },
+         "ownGoal": {
+          "description": "Mark as an own goal",
+          "type": "boolean"
+         },
+         "penalty": {
+          "description": "Mark as a penalty",
+          "type": "boolean"
+         },
+         "plus": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "scorer": {
+          "description": "Scorer name; empty clears it",
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "goalId"
+        ],
+        "type": "object"
+       },
+       "name": "goal_edit"
+      },
+      {
+       "description": "End the live period: half time, full time or the extra-time breaks.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "period_end"
+      },
+      {
+       "description": "Show the added time board; 0 hides it. A new period clears it.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "description": "Added minutes",
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "minutes"
+        ],
+        "type": "object"
+       },
+       "name": "added_set"
+      },
+      {
+       "description": "Raise or lower the added time board by whole minutes.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "by": {
+          "description": "Signed minutes",
+          "maximum": 30,
+          "minimum": -30,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "by"
+        ],
+        "type": "object"
+       },
+       "name": "added_adjust"
+      },
+      {
+       "description": "Swap home and away, with their scores, goals, shootout kicks and first leg.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "teams_swap"
+      },
+      {
+       "description": "Show goal scorers under the score bug.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "scorers_show"
+      },
+      {
+       "description": "Hide goal scorers under the score bug.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "scorers_hide"
+      },
+      {
+       "description": "Set the first-leg score so the overlay shows the aggregate.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "firstLeg": {
+          "description": "First-leg score H-A, from this match\u2019s home side",
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "firstLeg"
+        ],
+        "type": "object"
+       },
+       "name": "aggregate_set"
+      },
+      {
+       "description": "Remove the first-leg score and aggregate.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "aggregate_clear"
+      },
+      {
+       "description": "Freeze the clock and start a penalty shootout.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "first": {
+          "description": "Side taking the first kick (default home)",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "shootout_start"
+      },
+      {
+       "description": "Record the next kick; the side defaults to whoever is due.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "result": {
+          "description": "Kick result",
+          "enum": [
+           "scored",
+           "missed"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "result"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_kick"
+      },
+      {
+       "description": "Remove the last recorded kick.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "shootout_undo"
+      },
+      {
+       "description": "Change one side\u2019s numbered kick to scored or missed.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kick": {
+          "description": "That side\u2019s kick number, from 1",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "result": {
+          "description": "Kick result",
+          "enum": [
+           "scored",
+           "missed"
+          ],
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side",
+         "kick",
+         "result"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_edit"
+      },
+      {
+       "description": "Delete one side\u2019s numbered kick.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kick": {
+          "description": "That side\u2019s kick number, from 1",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "side": {
+          "description": "Kicking side",
+          "enum": [
+           "home",
+           "away"
+          ],
+          "type": "string"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "side",
+         "kick"
+        ],
+        "type": "object"
+       },
+       "name": "shootout_remove"
+      },
+      {
+       "description": "Link the slot to an ESPN event for live goals and scorers.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "eventId": {
+          "description": "ESPN event id, 1 to 12 digits",
+          "type": "string"
+         },
+         "league": {
+          "description": "ESPN league slug, for example uefa.champions",
+          "type": "string"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "eventId",
+         "league"
+        ],
+        "type": "object"
+       },
+       "name": "live_link"
+      },
+      {
+       "description": "Stop following the linked ESPN event.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [],
+        "type": "object"
+       },
+       "name": "live_unlink"
+      },
+      {
+       "description": "Turn automatic goal and scorer updates from the linked event on or off.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         },
+         "state": {
+          "description": "on or off",
+          "enum": [
+           "on",
+           "off"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "type": "object"
+       },
+       "name": "live_auto"
+      },
+      {
+       "description": "Delay live updates to match your stream delay.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "description": "Delay in minutes",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+         },
+         "requestId": {
+          "description": "Retry id, at most 121 characters",
+          "maxLength": 121,
+          "minLength": 1,
+          "type": "string"
+         },
+         "show": {
+          "description": "Show the installed app window after success (takes focus)",
+          "type": "boolean"
+         },
+         "slot": {
+          "description": "Match slot",
+          "enum": [
+           1,
+           2
+          ],
+          "type": "integer"
+         }
+        },
+        "required": [
+         "minutes"
+        ],
+        "type": "object"
+       },
+       "name": "live_delay"
+      }
+     ]
+    }
+   },
+   "3": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {}
+   },
+   "4": {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "ok": true,
+        "result": {
+         "date": "<volatile>",
+         "fixtures": [
+          {
+           "away": "Real Madrid",
+           "competition": "esp.1",
+           "home": "Barcelona",
+           "kickoff": "2026-11-27T20:00:00Z",
+           "pick": 1
+          }
+         ]
+        }
+       },
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "5": {
+    "error": {
+     "code": -32602,
+     "message": "Invalid argument by"
+    },
+    "id": 5,
+    "jsonrpc": "2.0"
+   },
+   "6": {
+    "error": {
+     "code": -32602,
+     "message": "Unknown tool or invalid arguments"
+    },
+    "id": 6,
+    "jsonrpc": "2.0"
+   },
+   "7": {
+    "error": {
+     "code": -32601,
+     "message": "Method not found"
+    },
+    "id": 7,
+    "jsonrpc": "2.0"
+   }
+  }
+ },
+ "revision": "4605a34890d64e6ee7e7a5b1a6b671d6db76fb43"
+}

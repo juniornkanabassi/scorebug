@@ -46,19 +46,34 @@ export const commands = [
  ['live auto','Turn automatic goal and scorer updates from the linked event on or off.',{state:str('on or off',{enum:['on','off']}),requestId},['state'],'scorebug live auto --state on',true],
  ['live delay','Delay live updates to match your stream delay.',{minutes:num('Delay in minutes',{minimum:0,maximum:10}),requestId},['minutes'],'scorebug live delay --minutes 1',true],
 ].map(([command,description,properties,required,example,slot])=>({command,name:command.replaceAll(' ','_'),description,properties,required,example,slot}));
+// MCP title and hints per command, served only on the 2026-07-28 path so older hosts' approvals stay as they were.
+// r read only; d deletes or overwrites match data (score, goals, kicks, teams, first leg); i repeating the same call
+// changes nothing more (without a retry id); o makes the app reach ESPN or another live data service.
+const about = {status:['Status','ri'],'match set':['Set up a match','di'],show:['Put a slot on air','i'],hide:['Take a slot off air','i'],
+ reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock',''],
+ 'clock stop':['Pause the clock','i'],'clock adjust':['Adjust the clock',''],'fixture list':['List fixtures','rio'],'fixture load':['Load a fixture','dio'],
+ 'theme list':['List themes','ri'],'theme set':['Set the theme','i'],'goal edit':['Correct a goal','di'],'period end':['End the period',''],
+ 'added set':['Set added time','i'],'added adjust':['Change added time',''],'teams swap':['Swap home and away',''],'scorers show':['Show scorers','i'],
+ 'scorers hide':['Hide scorers','i'],'aggregate set':['Set the first leg','di'],'aggregate clear':['Clear the first leg','di'],
+ 'shootout start':['Start a shootout',''],'shootout kick':['Record a kick',''],'shootout undo':['Undo the last kick','d'],
+ 'shootout edit':['Change a kick','di'],'shootout remove':['Delete a kick','d'],'live link':['Link live data','io'],'live unlink':['Unlink live data','i'],
+ 'live auto':['Automatic live updates','io'],'live delay':['Live data delay','i']};
 const flag = key => key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
 export function manifest() {
  let version='dev';
  for(const path of ['../../Info.plist','../Resources/Info.plist']) {
   try {version=readFileSync(new URL(path,import.meta.url),'utf8').match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/)?.[1]??'dev';if(version!=='dev')break;}catch{}
  }
- return {name:'scorebug',version,tools:commands.map(c=>({name:c.name,description:c.description,inputSchema:{type:'object',properties:{...c.properties,...(c.slot?{slot:num('Match slot',{enum:[1,2]})}:{}),show:bool('Show the installed app window after success (takes focus)')},required:c.required,additionalProperties:false}}))};
+ return {name:'scorebug',version,tools:commands.map(c=>({name:c.name,description:c.description,inputSchema:{type:'object',properties:{...c.properties,...(c.slot?{slot:num('Match slot',{enum:[1,2]})}:{}),show:bool('Show the installed app window after success (takes focus)')},required:c.required,additionalProperties:false}})),
+  about:Object.fromEntries(commands.map(({name,command})=>{const [title,h]=about[command];return [name,{title,annotations:{readOnlyHint:h.includes('r'),destructiveHint:h.includes('d'),idempotentHint:h.includes('i'),openWorldHint:h.includes('o')}}];}))};
 }
 class Failure extends Error {constructor(code,message,exit=1){super(message);this.code=code;this.exit=exit;}}
 const usage = message => {throw new Failure('usage',message,2);};
 function help(command) {
  const selected=command?[command]:commands;
- return ['scorebug — control Scorebug over localhost HTTP',...selected.flatMap(c=>[`${c.command}: ${c.description}`,...Object.entries(c.properties).map(([k,v])=>`  --${flag(k)}${v.type==='boolean'?'':` <${v.enum?.join('|')??v.type}>`}  ${v.description}${c.required.includes(k)?' (required)':''}`),`Example: ${c.example}`]),'mcp-manifest: print the command schemas (Example: scorebug mcp-manifest)','Global flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h','Exit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.'].join('\n');
+ return ['scorebug — control Scorebug over localhost HTTP',...selected.flatMap(c=>[`${c.command}: ${c.description}`,...Object.entries(c.properties).map(([k,v])=>`  --${flag(k)}${v.type==='boolean'?'':` <${v.enum?.join('|')??v.type}>`}  ${v.description}${c.required.includes(k)?' (required)':''}`),`Example: ${c.example}`]),'mcp-manifest: print the command schemas (Example: scorebug mcp-manifest)',`Read only: ${commands.filter(c=>about[c.command][1].includes('r')).map(c=>c.command).join(', ')}, and match set --dry-run. The others change the match or what is on air.`,
+  'On port 8600 every command except status opens the installed app in the background if it is closed (--no-launch stops that).',
+  'Global flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h, --version','Exit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.'].join('\n');
 }
 function summary(state,slot) {
  const matches=state.matches.filter(m=>!slot||m.slot===slot).map(m=>{
@@ -80,13 +95,14 @@ const installedApp=()=>{const app=['/Applications/JuniorOS Apps/Scorebug.app','/
 export async function main(args=process.argv.slice(2)) {
  let json=args.includes('--json');
  try {
-  const options={port:{type:'string'},slot:{type:'string'},json:{type:'boolean'},show:{type:'boolean'},'no-launch':{type:'boolean'},help:{type:'boolean',short:'h'}};
+  const options={port:{type:'string'},slot:{type:'string'},json:{type:'boolean'},show:{type:'boolean'},'no-launch':{type:'boolean'},help:{type:'boolean',short:'h'},version:{type:'boolean'}};
   for(const c of commands) for(const [key,p] of Object.entries(c.properties))options[flag(key)]={type:p.type==='boolean'?'boolean':'string'};
   // parseArgs treats a signed value as a flag unless supplied with '='.
   args=args.flatMap((v,i)=>/^-[0-9]+$/.test(args[i+1]??'')&&v.startsWith('--')?[`${v}=${args[i+1]}`]:/^-[0-9]+$/.test(v)&&args[i-1]?.startsWith('--')?[]:[v]);
   let parsed;try {parsed=parseArgs({args,options,allowPositionals:true});}catch(e){usage(e.message);}
   const {values,positionals}=parsed;json=!!values.json;
   const name=positionals.join(' '), command=commands.find(c=>c.command===name);
+  if(values.version&&!name){const {version}=manifest();console.log(json?JSON.stringify({ok:true,result:{name:'scorebug',version}}):`scorebug ${version}`);return 0;}
   if(values.help) {if(name && !command && name!=='mcp-manifest')usage('Unknown command '+name);console.log(help(command));return 0;}
   if(name==='mcp-manifest'){console.log(JSON.stringify(manifest()));return 0;}
   if(!command)usage('Choose a command; see scorebug --help');

@@ -1,0 +1,104 @@
+{
+ "app": "scorebug",
+ "version": "1.3.0",
+ "pass_env": ["PATH"],
+ "env": {"SCOREBUG_PORT": "{endpoint}"},
+ "volatile_keys": ["version", "date", "port"],
+ "timeout_s": 20,
+ "session_timeout_s": 120,
+ "fake": {
+  "kind": "http",
+  "routes": {
+   "GET /api/status": {"body": {"version": "fixture", "port": 8600}},
+   "GET /api/state": {"body": {"serverTime": 0, "competitions": [{"id": "champions-league", "name": "Champions League", "shortName": "UCL", "themeId": "ucl"}, {"id": "la-liga", "name": "LaLiga", "shortName": "LL", "themeId": "la-liga"}],
+    "matches": [
+     {"slot": 1, "home": {"clubId": "real-madrid", "name": "Real Madrid", "code": "RMA"}, "away": {"clubId": "inter", "name": "Inter", "code": "INT"}, "homeScore": 1, "awayScore": 0, "phase": "preMatch",
+      "clock": {"periodBaseSeconds": 0, "accumulated": 0, "running": false, "periodStart": 0}, "visible": false, "competitionId": "champions-league",
+      "goals": [{"id": "00000000-0000-0000-0000-000000000001", "side": "home", "minuteLabel": "23'", "scorer": "Fixture", "ownGoal": false, "penalty": false}],
+      "lastGoal": {"goalId": "00000000-0000-0000-0000-000000000001"}},
+     {"slot": 2, "home": {"clubId": "barcelona", "name": "Barcelona", "code": "BAR"}, "away": {"clubId": "real-madrid", "name": "Real Madrid", "code": "RMA"}, "homeScore": 0, "awayScore": 0, "phase": "preMatch",
+      "clock": {"periodBaseSeconds": 0, "accumulated": 0, "running": false, "periodStart": 0}, "visible": false, "competitionId": "la-liga", "goals": []}]}},
+   "GET /api/library": {"body": {"competitions": [{"id": "champions-league", "name": "Champions League", "shortName": "UCL", "themeId": "ucl"}, {"id": "la-liga", "name": "LaLiga", "shortName": "LL", "themeId": "la-liga"}],
+    "clubs": [
+     {"id": "real-madrid", "name": "Real Madrid", "shortName": "Real Madrid", "defaultCode": "RMA", "codes": {}, "primaryColour": "#FFFFFF", "secondaryColour": "#00529F", "textColour": "#000000", "competitionIds": ["la-liga", "champions-league"]},
+     {"id": "inter", "name": "Inter", "shortName": "Inter", "defaultCode": "INT", "codes": {}, "primaryColour": "#0068A8", "secondaryColour": "#000000", "textColour": "#FFFFFF", "competitionIds": ["champions-league"]},
+     {"id": "barcelona", "name": "Barcelona", "shortName": "Barça", "defaultCode": "BAR", "codes": {}, "primaryColour": "#A50044", "secondaryColour": "#004D98", "textColour": "#FFFFFF", "competitionIds": ["la-liga", "champions-league"]}]}},
+   "GET /api/themes": {"delay_ms": 6000, "body": [{"id": "ucl", "name": "Champions League", "family": "uefa"}]},
+   "GET /api/fixtures": {"body": [{"home": {"name": "Barcelona", "shortName": "Barça", "code": "BAR"}, "away": {"name": "Real Madrid", "shortName": "Real Madrid", "code": "RMA"}, "kickoff": "2026-11-27T20:00:00Z", "competitionCode": "esp.1"}]},
+   "POST /api/match/1/command": {"body": {"serverTime": 0, "competitions": [], "matches": [
+     {"slot": 1, "home": {"clubId": "real-madrid", "name": "Real Madrid", "code": "RMA"}, "away": {"clubId": "inter", "name": "Inter", "code": "INT"}, "homeScore": 1, "awayScore": 0, "phase": "preMatch",
+      "clock": {"periodBaseSeconds": 0, "accumulated": 0, "running": false, "periodStart": 0}, "visible": true, "competitionId": "champions-league",
+      "goals": [{"id": "00000000-0000-0000-0000-000000000001", "side": "home", "minuteLabel": "23'", "scorer": "Fixture", "ownGoal": false, "penalty": false}],
+      "lastGoal": {"goalId": "00000000-0000-0000-0000-000000000001"}}]}},
+   "POST /api/match/2/command": {"body": {"serverTime": 0, "competitions": [], "matches": [
+     {"slot": 2, "home": {"clubId": "barcelona", "name": "Barcelona", "code": "BAR"}, "away": {"clubId": "real-madrid", "name": "Real Madrid", "code": "RMA"}, "homeScore": 0, "awayScore": 0, "phase": "preMatch",
+      "clock": {"periodBaseSeconds": 0, "accumulated": 0, "running": false, "periodStart": 0}, "visible": true, "competitionId": "la-liga", "goals": []}]}},
+   "POST /api/match/1/loadFixture": {"body": {"serverTime": 0, "competitions": [], "matches": [
+     {"slot": 1, "home": {"clubId": "barcelona", "name": "Barcelona", "code": "BAR"}, "away": {"clubId": "real-madrid", "name": "Real Madrid", "code": "RMA"}, "homeScore": 0, "awayScore": 0, "phase": "preMatch",
+      "clock": {"periodBaseSeconds": 0, "accumulated": 0, "running": false, "periodStart": 0}, "visible": false, "competitionId": "la-liga", "goals": [], "espnEventId": "704512", "espnLeague": "esp.1"}]}}
+  }
+ },
+ "cli": {
+  "help": "help",
+  "version": "version",
+  "manifest": "manifest",
+  "offline_failure": ["offline-show", "offline-theme-list"],
+  "probes": [
+   {"name": "help", "argv": ["--help"], "exit": 0, "offline": true, "compare": "exit", "contains": ["Exit codes", "mcp-manifest"]},
+   {"name": "command-help", "argv": ["match", "set", "--help"], "exit": 0, "offline": true, "compare": "exit", "contains": ["match set", "Example:"]},
+   {"name": "version", "argv": ["--version"], "exit": 0, "offline": true, "new": true, "contains": ["{version}"]},
+   {"name": "version-json", "argv": ["--version", "--json"], "exit": 0, "offline": true, "new": true, "json": true, "expect": {"ok": true, "result": {"name": "scorebug"}}},
+   {"name": "manifest", "argv": ["mcp-manifest"], "exit": 0, "offline": true},
+   {"name": "no-arguments", "argv": [], "exit": 2, "offline": true, "compare": "exit"},
+   {"name": "unknown-command", "argv": ["nope", "--json"], "exit": 2, "offline": true, "json": true, "expect": {"ok": false, "error": {"code": "usage"}}},
+   {"name": "unknown-flag", "argv": ["status", "--nope", "--json"], "exit": 2, "offline": true, "json": true},
+   {"name": "bad-integer", "argv": ["clock", "adjust", "--by", "oops", "--json"], "exit": 2, "offline": true, "json": true},
+   {"name": "reset-unconfirmed", "argv": ["reset", "--json"], "exit": 2, "offline": true, "json": true, "expect": {"ok": false, "error": {"code": "usage"}}},
+   {"name": "bad-slot", "argv": ["show", "--slot", "3", "--json"], "exit": 2, "offline": true, "json": true},
+   {"name": "show-flag-off-default-port", "argv": ["hide", "--show", "--json"], "exit": 2, "offline": true, "json": true},
+   {"name": "offline-status", "argv": ["status", "--json"], "exit": 0, "offline": true, "json": true, "expect": {"ok": true, "result": {"running": false}}},
+   {"name": "offline-show", "argv": ["show", "--json"], "exit": 1, "offline": true, "compare": "exit", "json": true, "expect": {"ok": false, "error": {"code": "not_running"}}},
+   {"name": "offline-theme-list", "argv": ["theme", "list", "--json"], "exit": 1, "offline": true, "compare": "exit", "json": true, "expect": {"ok": false, "error": {"code": "not_running"}}},
+   {"name": "skill-status", "argv": ["status", "--json"], "exit": 0, "json": true, "expect": {"ok": true, "result": {"running": true}}},
+   {"name": "status-text", "argv": ["status"], "exit": 0, "contains": ["Slot 1: Real Madrid 1"]},
+   {"name": "skill-fixture-list", "argv": ["fixture", "list", "--date", "today", "--competition", "La Liga"], "exit": 0},
+   {"name": "fixture-list-json", "argv": ["fixture", "list", "--date", "2026-11-27", "--json"], "exit": 0, "json": true, "expect": {"ok": true, "result": {"date": "2026-11-27"}}},
+   {"name": "skill-fixture-load", "argv": ["fixture", "load", "--date", "today", "--competition", "La Liga", "--pick", "1"], "exit": 0},
+   {"name": "fixture-load-missing", "argv": ["fixture", "load", "--date", "2026-11-27", "--pick", "9", "--json"], "exit": 1, "json": true, "expect": {"ok": false, "error": {"code": "no_such_fixture"}}},
+   {"name": "skill-show", "argv": ["show"], "exit": 0},
+   {"name": "skill-hide", "argv": ["hide"], "exit": 0},
+   {"name": "skill-match-set-dry-run", "argv": ["match", "set", "--home", "Real Madrid", "--away", "Inter", "--competition", "Champions League", "--dry-run"], "exit": 0},
+   {"name": "skill-match-set", "argv": ["match", "set", "--home", "Real Madrid", "--away", "Inter", "--competition", "ucl", "--first-leg", "2-1"], "exit": 0},
+   {"name": "skill-match-set-keep", "argv": ["match", "set", "--home", "Real Madrid", "--away", "Inter", "--keep-score", "--slot", "2", "--force"], "exit": 0},
+   {"name": "skill-reset", "argv": ["reset", "--yes"], "exit": 0},
+   {"name": "match-set-weak", "argv": ["match", "set", "--home", "Qqqq", "--away", "Inter", "--competition", "ucl", "--dry-run", "--json"], "exit": 1, "json": true, "expect": {"ok": false, "error": {"code": "weak_match"}}},
+   {"name": "show-slot-2", "argv": ["show", "--slot", "2", "--json"], "exit": 0, "json": true, "expect": {"ok": true, "result": {"slot": 2}}},
+   {"name": "goal-add-literal", "argv": ["goal", "add", "--side", "home", "--json", "--scorer=-x y $(id) ;"], "exit": 0, "json": true, "backend_receives": "-x y $(id) ;"},
+   {"name": "goal-edit-bad-id", "argv": ["goal", "edit", "--goal-id", "nope", "--minute", "4", "--json"], "exit": 2, "json": true},
+   {"name": "clock-adjust-not-live", "argv": ["clock", "adjust", "--by", "-5", "--json"], "exit": 1, "json": true, "expect": {"ok": false, "error": {"code": "not_applied"}}},
+   {"name": "backend-timeout", "argv": ["theme", "list", "--json"], "exit": 1, "json": true, "expect": {"ok": false, "error": {"code": "timeout"}}}
+  ]
+ },
+ "mcp": {
+  "read": {"name": "fixture_list", "arguments": {"date": "2026-11-27"}},
+  "invalid": {"name": "clock_adjust", "arguments": {"by": "oops"}},
+  "calls": [
+   {"name": "status", "arguments": {}},
+   {"name": "goal_add", "arguments": {"side": "home", "scorer": "-x y $(id) ;", "requestId": "conformance-1"}, "backend_receives": "-x y $(id) ;"},
+   {"name": "match_set", "arguments": {"home": "Real Madrid", "away": "Inter", "competition": "ucl", "dryRun": true}},
+   {"name": "fixture_load", "arguments": {"date": "2026-11-27", "competition": "La Liga", "pick": 1}},
+   {"name": "show", "arguments": {"slot": 2}},
+   {"name": "reset", "arguments": {}}
+  ],
+  "hints": {
+   "status": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false},
+   "theme_list": {"readOnlyHint": true},
+   "fixture_list": {"readOnlyHint": true, "openWorldHint": true},
+   "fixture_load": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": true},
+   "reset": {"readOnlyHint": false, "destructiveHint": true},
+   "goal_add": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false},
+   "show": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true}
+  }
+ },
+ "public_cache": []
+}
