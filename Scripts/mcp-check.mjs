@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
 const port=Number(process.env.SCOREBUG_PORT);assert(Number.isInteger(port)&&port>=1024&&port<=65535&&port!==8600,'Set a disposable SCOREBUG_PORT');
-const cli=process.env.SCOREBUG_CLI??new URL('./scorebug.mjs',import.meta.url).pathname;
-const shim=process.env.SCOREBUG_MCP??new URL('../mcp/scorebug-mcp.mjs',import.meta.url).pathname;
+const cli=process.env.SCOREBUG_CLI??fileURLToPath(new URL('./scorebug.mjs',import.meta.url));
+const shim=process.env.SCOREBUG_MCP??fileURLToPath(new URL('../mcp/scorebug-mcp.mjs',import.meta.url));
 const child=spawn(process.execPath,[shim],{env:{...process.env,SCOREBUG_CLI:cli}});
 const pending=new Map();let seq=0,checks=0;
 child.stderr.on('data',d=>process.stderr.write(d));

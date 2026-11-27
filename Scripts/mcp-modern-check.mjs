@@ -8,7 +8,8 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-const real=new URL('./scorebug.mjs',import.meta.url).pathname,shim=new URL('../mcp/scorebug-mcp.mjs',import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const real=fileURLToPath(new URL('./scorebug.mjs',import.meta.url)),shim=fileURLToPath(new URL('../mcp/scorebug-mcp.mjs',import.meta.url));
 const dir=mkdtempSync(join(tmpdir(),'scorebug-modern-')),log=join(dir,'calls'),stub=join(dir,'cli.mjs');
 writeFileSync(stub,`import {appendFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';
 const a=process.argv.slice(2);

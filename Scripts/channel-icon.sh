@@ -11,9 +11,6 @@ if [[ "${SCOREBUG_BETA:-0}" != 0 ]]; then
   [[ -z "$CHANNEL" || "$CHANNEL" == beta || "$CHANNEL" == β ]] || { print -u2 'Beta flag conflicts with icon channel'; exit 64; }
   CHANNEL=beta
 fi
-if [[ -z "$CHANNEL" ]]; then
-  CHANNEL=$(/usr/libexec/PlistBuddy -c 'Print CreatorOSChannel' "$ROOT/Resources/Info.plist" 2>/dev/null || true)
-fi
 CHANNEL="${CHANNEL:-stable}"
 case "$CHANNEL" in
   alpha|α) CHANNEL=alpha ;;

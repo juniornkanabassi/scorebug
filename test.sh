@@ -34,6 +34,8 @@ step 60 "4 pt grid lint" zsh tools/grid-lint.sh
 step 120 "Overlay script against a minimal DOM" node Scripts/overlay-check.mjs
 step 120 "Stream Deck plugin client, transport stubbed" node Scripts/plugin-command-check.mjs
 step 300 "CLI and MCP manifest against a fake server" node Scripts/scorebug-check.mjs
+step 120 "MCP 2026-07-28 path against a recording stub" node Scripts/mcp-modern-check.mjs
+step 180 "Repo tooling: paths with spaces, icon channel, timeouts" node Scripts/tooling-check.mjs
 step 300 "Snapshot mode refuses unsafe paths" python3 Scripts/native-snapshot-safety-check.py "$binary"
 step 300 "Light and dark snapshots of every native page, layout probes" zsh Scripts/native-snapshots.sh "$binary"
 step 300 "Sidebar page survives quit and relaunch" zsh Scripts/sidebar-restore-check.sh "$binary"

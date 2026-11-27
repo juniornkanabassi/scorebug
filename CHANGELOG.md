@@ -4,6 +4,21 @@ Scorebug's release notes, newest first. Interface entries start with `CLI:` or `
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-11-27
+
+Maturity: α. Fixes from the final release review; tool names, commands, flags, JSON fields and exit codes are unchanged.
+
+### Fixed
+
+- MCP: the adapter now waits up to 300 s for the CLI instead of 150 s, so a slow `fixture_load` (two 120 s requests after a possible 10 s launch) is no longer killed half way and reported as `timeout`. Visible to hosts only as a longer worst-case wait.
+- Checks: `Scripts/mcp-modern-check.mjs` and `Scripts/mcp-check.mjs` resolve their sibling files with `fileURLToPath`, so they run from the canonical checkout under `02 Projects` (they crashed on the `%20` in the path).
+- Build: `Scripts/channel-icon.sh` no longer reads CreatorOS's `CreatorOSChannel` key; with no channel set the icon is stable. `docs/DEVELOPMENT.md` now says to use `RELEASE_CHANNEL=alpha` to keep the alpha icon.
+- Conformance: the app suite's Swift scratch path comes from `SCOREBUG_SCRATCH` (default `/private/tmp/scorebug-conformance-swift`) instead of the rollout's `/private/tmp/aistd-build` folder.
+
+### Added
+
+- Checks: `Scripts/tooling-check.mjs` covers the four fixes above, offline; `test.sh` and the conformance app suite run it and `mcp-modern-check.mjs`.
+
 ## [1.3.1] - 2026-11-27
 
 Maturity: α. Packaging only; the CLI, MCP and overlay contracts are unchanged from 1.3.0 apart from the version they report.
