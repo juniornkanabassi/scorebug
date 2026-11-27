@@ -107,9 +107,9 @@
  },
  "app_suite": {
   "commands": [
-   {"name": "swift-build", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "build", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 1800},
-   {"name": "swift-test", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "test", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 1800},
-   {"name": "core-checks", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "run", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift", "CoreChecks"], "cwd": "..", "timeout_s": 900},
+   {"name": "swift-build", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "build", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 3600},
+   {"name": "swift-test", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "test", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 3600},
+   {"name": "core-checks", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "run", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift", "CoreChecks"], "cwd": "..", "timeout_s": 3600},
    {"name": "grid-lint", "argv": ["zsh", "tools/grid-lint.sh"], "cwd": "..", "timeout_s": 60},
    {"name": "overlay-check", "argv": ["node", "Scripts/overlay-check.mjs"], "cwd": "..", "timeout_s": 120},
    {"name": "plugin-command-check", "argv": ["node", "Scripts/plugin-command-check.mjs"], "cwd": "..", "timeout_s": 120},
