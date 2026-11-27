@@ -4,6 +4,14 @@ Scorebug's release notes, newest first. Interface entries start with `CLI:` or `
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-27
+
+Maturity: α. Packaging only; the CLI, MCP and overlay contracts are unchanged from 1.3.0 apart from the version they report.
+
+### Added
+
+- Channel app icons (merged `channel-icons`): `build.sh` copies the orange alpha, light blue beta or white stable icon chosen by `Scripts/channel-icon.sh` (`RELEASE_CHANNEL`/`APP_CHANNEL`, `SCOREBUG_ALPHA`, `SCOREBUG_BETA`; default stable). Conflicting channel and alpha or beta flags stop the build.
+
 ## [1.3.0] - 2026-11-27
 
 Maturity: α (agent interface standard, first release of the 2026-07-28 MCP path).
