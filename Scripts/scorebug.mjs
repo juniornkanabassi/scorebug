@@ -46,12 +46,12 @@ export const commands = [
  ['live auto','Turn automatic goal and scorer updates from the linked event on or off.',{state:str('on or off',{enum:['on','off']}),requestId},['state'],'scorebug live auto --state on',true],
  ['live delay','Delay live updates to match your stream delay.',{minutes:num('Delay in minutes',{minimum:0,maximum:10}),requestId},['minutes'],'scorebug live delay --minutes 1',true],
 ].map(([command,description,properties,required,example,slot])=>({command,name:command.replaceAll(' ','_'),description,properties,required,example,slot}));
-// MCP title and hints per command, served only on the 2026-07-28 path so older hosts' approvals stay as they were.
+// MCP title, hints and any fuller description per command, served only on the 2026-07-28 path so older hosts' approvals stay as they were.
 // r read only; d deletes or overwrites match data (score, goals, kicks, teams, first leg, clock, added time); i repeating
 // the same call changes nothing more (without a retry id); o makes the app reach ESPN or another live data service, now
 // or by starting its poll (clock start leaves pre-match, which lets a linked feed poll).
 const about = {status:['Status','ri'],'match set':['Set up a match','dio'],show:['Put a slot on air','i'],hide:['Take a slot off air','i'],
- reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock','do'],
+ reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock','do','Start a period or resume the current live period. Starting a different period resets the clock and clears added time, and leaving pre-match lets a slot linked to ESPN with automatic updates start fetching live goals.'],
  'clock stop':['Pause the clock','i'],'clock adjust':['Adjust the clock','d'],'fixture list':['List fixtures','rio'],'fixture load':['Load a fixture','dio'],
  'theme list':['List themes','ri'],'theme set':['Set the theme','i'],'goal edit':['Correct a goal','di'],'period end':['End the period',''],
  'added set':['Set added time','di'],'added adjust':['Change added time','d'],'teams swap':['Swap home and away',''],'scorers show':['Show scorers','i'],
@@ -66,7 +66,7 @@ export function manifest() {
   try {version=readFileSync(new URL(path,import.meta.url),'utf8').match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/)?.[1]??'dev';if(version!=='dev')break;}catch{}
  }
  return {name:'scorebug',version,tools:commands.map(c=>({name:c.name,description:c.description,inputSchema:{type:'object',properties:{...c.properties,...(c.slot?{slot:num('Match slot',{enum:[1,2]})}:{}),show:bool('Show the installed app window after success (takes focus)')},required:c.required,additionalProperties:false}})),
-  about:Object.fromEntries(commands.map(({name,command})=>{const [title,h]=about[command];return [name,{title,annotations:{readOnlyHint:h.includes('r'),destructiveHint:h.includes('d'),idempotentHint:h.includes('i'),openWorldHint:h.includes('o')}}];}))};
+  about:Object.fromEntries(commands.map(({name,command})=>{const [title,h,description]=about[command];return [name,{title,...(description&&{description}),annotations:{readOnlyHint:h.includes('r'),destructiveHint:h.includes('d'),idempotentHint:h.includes('i'),openWorldHint:h.includes('o')}}];}))};
 }
 class Failure extends Error {constructor(code,message,exit=1){super(message);this.code=code;this.exit=exit;}}
 const usage = message => {throw new Failure('usage',message,2);};

@@ -29,6 +29,7 @@ try {
   await code('tools/list',{_meta:meta},-32602,'incomplete _meta on tools/list');
   await code('tools/call',{name:'show',arguments:{},_meta:meta},-32602,'incomplete _meta on tools/call');
  }
+ for(const method of ['ping','server/discover'])await code(method,{_meta:{[C]:{}}},-32602,`capabilities-only ${method}`);
  assert.deepEqual(calls(),[],'an incomplete modern request ran the CLI');checks++;
  // PITFALLS 2: only an absent arguments key means {}; null, arrays and scalars are -32602 and never run.
  for(const args of [null,[],'x',3,true])await code('tools/call',{name:'show',arguments:args,_meta:full},-32602,`arguments ${JSON.stringify(args)}`);
@@ -44,5 +45,7 @@ try {
  assert.equal(hints.clock_start.openWorldHint,true,'clock_start open world');assert.equal(hints.added_set.idempotentHint,true);checks++;
  for(const name of ['fixture_list','fixture_load','match_set','live_link','live_auto'])assert.equal(hints[name].openWorldHint,true,name+' open world');checks++;
  assert.match((await call('server/discover',{_meta:full})).result.instructions,/clock_start from before kick-off/);checks++;
+ const modernClock=(await call('tools/list',{_meta:full})).result.tools.find(t=>t.name==='clock_start').description;
+ assert.match(modernClock,/ESPN/);assert.equal(legacy.result.tools.find(t=>t.name==='clock_start').description,'Start a period or resume the current live period.');checks++;
  console.log(`${checks} MCP modern checks passed`);
 }finally{clearTimeout(timer);child.kill();rmSync(dir,{recursive:true,force:true});}
