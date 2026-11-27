@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Builds Scorebug.app and writes Outputs/Scorebug <version>.zip. Refuses to overwrite a delivered archive.
 set -euo pipefail
+CHANNEL_ICON="$(zsh "$(cd "$(dirname "$0")" && pwd)/Scripts/channel-icon.sh")"
 cd "${0:A:h}"
 # The commit this builds, taken before compiling ("-dirty" with uncommitted changes); release.sh publishes only a
 # clean HEAD's build.
@@ -26,7 +27,7 @@ cp Resources/Info.plist "$APP_PATH/Contents/Info.plist"
 [[ -d "$BIN_PATH/Sparkle.framework" ]] || { print -u2 "No Sparkle.framework in $BIN_PATH"; exit 1; }
 mkdir -p "$APP_PATH/Contents/Frameworks"
 /usr/bin/ditto "$BIN_PATH/Sparkle.framework" "$APP_PATH/Contents/Frameworks/Sparkle.framework"
-[[ -f Resources/AppIcon.icns ]] && cp Resources/AppIcon.icns "$APP_PATH/Contents/Resources/AppIcon.icns"
+cp "$CHANNEL_ICON" "$APP_PATH/Contents/Resources/AppIcon.icns"
 cp -R Resources/Overlays "$APP_PATH/Contents/Resources/Overlays"
 cp LICENSE "$APP_PATH/Contents/Resources/LICENSE"
 cp Resources/seed-library.json "$APP_PATH/Contents/Resources/seed-library.json"
