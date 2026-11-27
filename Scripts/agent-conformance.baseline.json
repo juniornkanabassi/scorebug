@@ -1,5 +1,5 @@
 {
- "captured": "2026-11-27T03:13:32Z",
+ "captured": "2026-11-27T03:37:27Z",
  "catalogue": [
   {
    "description": "Report app version and both matches without launching.",
@@ -1129,7 +1129,8 @@
      "message": "Request timed out; it was not retried"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"timeout\",\"message\":\"Request timed out; it was not retried\"}}\n"
   },
   "bad-integer": {
    "exit": 2,
@@ -1140,7 +1141,8 @@
      "message": "Invalid --by"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"Invalid --by\"}}\n"
   },
   "bad-slot": {
    "exit": 2,
@@ -1151,7 +1153,8 @@
      "message": "--slot must be 1 or 2"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--slot must be 1 or 2\"}}\n"
   },
   "clock-adjust-not-live": {
    "exit": 1,
@@ -1162,12 +1165,14 @@
      "message": "No live period; use clock start --period"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"not_applied\",\"message\":\"No live period; use clock start --period\"}}\n"
   },
   "command-help": {
    "exit": 0,
    "stderr": "",
-   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only."
+   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.",
+   "stdout_raw": "scorebug \u2014 control Scorebug over localhost HTTP\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.\n"
   },
   "fixture-list-json": {
    "exit": 0,
@@ -1186,7 +1191,8 @@
       }
      ]
     }
-   }
+   },
+   "stdout_raw": "{\"ok\":true,\"result\":{\"date\":\"2026-11-27\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}\n"
   },
   "fixture-load-missing": {
    "exit": 1,
@@ -1197,7 +1203,8 @@
      "message": "No fixture at that number"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"no_such_fixture\",\"message\":\"No fixture at that number\"}}\n"
   },
   "goal-add-literal": {
    "exit": 0,
@@ -1240,7 +1247,8 @@
      "slot": 1,
      "visible": true
     }
-   }
+   },
+   "stdout_raw": "{\"ok\":true,\"result\":{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}}\n"
   },
   "goal-edit-bad-id": {
    "exit": 2,
@@ -1251,12 +1259,14 @@
      "message": "--goal-id wants a goal UUID from status"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--goal-id wants a goal UUID from status\"}}\n"
   },
   "help": {
    "exit": 0,
    "stderr": "",
-   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nstatus: Report app version and both matches without launching.\nExample: scorebug status --json\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nshow: Put this slot on air.\nExample: scorebug show\nhide: Take this slot off air.\nExample: scorebug hide\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\ngoal add: Add one goal, then attach its scorer and minute.\n  --side <home|away>  Scoring side (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name\n  --own-goal  Own goal\n  --penalty  Penalty\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal add --side home --minute 23 --scorer \"Test\" --request-id g1\ngoal remove: Remove a goal by id or the latest on a side.\n  --goal-id <string>  Goal UUID\n  --side <home|away>  Scoring side\nExample: scorebug goal remove --side home\nclock start: Start a period or resume the current live period.\n  --period <firstHalf|secondHalf|extraFirst|extraSecond>  Period to start\nExample: scorebug clock start --period firstHalf\nclock stop: Pause the master clock.\nExample: scorebug clock stop\nclock adjust: Adjust the master clock by seconds or to cumulative mm:ss.\n  --by <integer>  Signed seconds\n  --to <string>  Cumulative mm:ss\nExample: scorebug clock adjust --by -5\nfixture list: List fixtures for a date and optional competition.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\nExample: scorebug fixture list --date today --competition ucl\nfixture load: Load a numbered fixture; refuses a live slot unless --force.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\n  --pick <integer>  1-based fixture number (required)\n  --force  Replace a live match\nExample: scorebug fixture load --date today --competition ucl --pick 1\ntheme list: List available themes and each slot\u2019s effective theme.\nExample: scorebug theme list\ntheme set: Set a theme override; default uses the competition\u2019s theme.\n  --id <string>  Theme id or default (required)\nExample: scorebug theme set --id nations-league\ngoal edit: Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.\n  --goal-id <string>  Goal UUID from status (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name; empty clears it\n  --own-goal  Mark as an own goal\n  --no-own-goal  Clear the own goal mark\n  --penalty  Mark as a penalty\n  --no-penalty  Clear the penalty mark\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal edit --goal-id <UUID> --minute 45 --plus 2 --scorer \"Mbapp\u00e9\"\nperiod end: End the live period: half time, full time or the extra-time breaks.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug period end\nadded set: Show the added time board; 0 hides it. A new period clears it.\n  --minutes <integer>  Added minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added set --minutes 4\nadded adjust: Raise or lower the added time board by whole minutes.\n  --by <integer>  Signed minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added adjust --by 1\nteams swap: Swap home and away, with their scores, goals, shootout kicks and first leg.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug teams swap\nscorers show: Show goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers show\nscorers hide: Hide goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers hide\naggregate set: Set the first-leg score so the overlay shows the aggregate.\n  --first-leg <string>  First-leg score H-A, from this match\u2019s home side (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate set --first-leg 2-1\naggregate clear: Remove the first-leg score and aggregate.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate clear\nshootout start: Freeze the clock and start a penalty shootout.\n  --first <home|away>  Side taking the first kick (default home)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout start --first away\nshootout kick: Record the next kick; the side defaults to whoever is due.\n  --result <scored|missed>  Kick result (required)\n  --side <home|away>  Kicking side\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout kick --result scored\nshootout undo: Remove the last recorded kick.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout undo\nshootout edit: Change one side\u2019s numbered kick to scored or missed.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --result <scored|missed>  Kick result (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout edit --side home --kick 2 --result missed\nshootout remove: Delete one side\u2019s numbered kick.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout remove --side away --kick 3\nlive link: Link the slot to an ESPN event for live goals and scorers.\n  --event-id <string>  ESPN event id, 1 to 12 digits (required)\n  --league <string>  ESPN league slug, for example uefa.champions (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live link --event-id 704512 --league uefa.champions\nlive unlink: Stop following the linked ESPN event.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live unlink\nlive auto: Turn automatic goal and scorer updates from the linked event on or off.\n  --state <on|off>  on or off (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live auto --state on\nlive delay: Delay live updates to match your stream delay.\n  --minutes <integer>  Delay in minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live delay --minutes 1\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only."
+   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nstatus: Report app version and both matches without launching.\nExample: scorebug status --json\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nshow: Put this slot on air.\nExample: scorebug show\nhide: Take this slot off air.\nExample: scorebug hide\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\ngoal add: Add one goal, then attach its scorer and minute.\n  --side <home|away>  Scoring side (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name\n  --own-goal  Own goal\n  --penalty  Penalty\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal add --side home --minute 23 --scorer \"Test\" --request-id g1\ngoal remove: Remove a goal by id or the latest on a side.\n  --goal-id <string>  Goal UUID\n  --side <home|away>  Scoring side\nExample: scorebug goal remove --side home\nclock start: Start a period or resume the current live period.\n  --period <firstHalf|secondHalf|extraFirst|extraSecond>  Period to start\nExample: scorebug clock start --period firstHalf\nclock stop: Pause the master clock.\nExample: scorebug clock stop\nclock adjust: Adjust the master clock by seconds or to cumulative mm:ss.\n  --by <integer>  Signed seconds\n  --to <string>  Cumulative mm:ss\nExample: scorebug clock adjust --by -5\nfixture list: List fixtures for a date and optional competition.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\nExample: scorebug fixture list --date today --competition ucl\nfixture load: Load a numbered fixture; refuses a live slot unless --force.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\n  --pick <integer>  1-based fixture number (required)\n  --force  Replace a live match\nExample: scorebug fixture load --date today --competition ucl --pick 1\ntheme list: List available themes and each slot\u2019s effective theme.\nExample: scorebug theme list\ntheme set: Set a theme override; default uses the competition\u2019s theme.\n  --id <string>  Theme id or default (required)\nExample: scorebug theme set --id nations-league\ngoal edit: Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.\n  --goal-id <string>  Goal UUID from status (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name; empty clears it\n  --own-goal  Mark as an own goal\n  --no-own-goal  Clear the own goal mark\n  --penalty  Mark as a penalty\n  --no-penalty  Clear the penalty mark\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal edit --goal-id <UUID> --minute 45 --plus 2 --scorer \"Mbapp\u00e9\"\nperiod end: End the live period: half time, full time or the extra-time breaks.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug period end\nadded set: Show the added time board; 0 hides it. A new period clears it.\n  --minutes <integer>  Added minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added set --minutes 4\nadded adjust: Raise or lower the added time board by whole minutes.\n  --by <integer>  Signed minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added adjust --by 1\nteams swap: Swap home and away, with their scores, goals, shootout kicks and first leg.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug teams swap\nscorers show: Show goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers show\nscorers hide: Hide goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers hide\naggregate set: Set the first-leg score so the overlay shows the aggregate.\n  --first-leg <string>  First-leg score H-A, from this match\u2019s home side (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate set --first-leg 2-1\naggregate clear: Remove the first-leg score and aggregate.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate clear\nshootout start: Freeze the clock and start a penalty shootout.\n  --first <home|away>  Side taking the first kick (default home)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout start --first away\nshootout kick: Record the next kick; the side defaults to whoever is due.\n  --result <scored|missed>  Kick result (required)\n  --side <home|away>  Kicking side\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout kick --result scored\nshootout undo: Remove the last recorded kick.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout undo\nshootout edit: Change one side\u2019s numbered kick to scored or missed.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --result <scored|missed>  Kick result (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout edit --side home --kick 2 --result missed\nshootout remove: Delete one side\u2019s numbered kick.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout remove --side away --kick 3\nlive link: Link the slot to an ESPN event for live goals and scorers.\n  --event-id <string>  ESPN event id, 1 to 12 digits (required)\n  --league <string>  ESPN league slug, for example uefa.champions (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live link --event-id 704512 --league uefa.champions\nlive unlink: Stop following the linked ESPN event.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live unlink\nlive auto: Turn automatic goal and scorer updates from the linked event on or off.\n  --state <on|off>  on or off (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live auto --state on\nlive delay: Delay live updates to match your stream delay.\n  --minutes <integer>  Delay in minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live delay --minutes 1\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.",
+   "stdout_raw": "scorebug \u2014 control Scorebug over localhost HTTP\nstatus: Report app version and both matches without launching.\nExample: scorebug status --json\nmatch set: Resolve clubs and set up a match; resets score unless --keep-score.\n  --home <string>  Home club name\n  --away <string>  Away club name\n  --competition <string>  Competition name or id\n  --first-leg <string>  First-leg score H-A\n  --keep-score  Keep score and phase\n  --force  Accept weak club matches or replace a live match\n  --dry-run  Resolve without changing anything\nExample: scorebug match set --home \"Real Madrid\" --away Inter --competition ucl\nshow: Put this slot on air.\nExample: scorebug show\nhide: Take this slot off air.\nExample: scorebug hide\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\ngoal add: Add one goal, then attach its scorer and minute.\n  --side <home|away>  Scoring side (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name\n  --own-goal  Own goal\n  --penalty  Penalty\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal add --side home --minute 23 --scorer \"Test\" --request-id g1\ngoal remove: Remove a goal by id or the latest on a side.\n  --goal-id <string>  Goal UUID\n  --side <home|away>  Scoring side\nExample: scorebug goal remove --side home\nclock start: Start a period or resume the current live period.\n  --period <firstHalf|secondHalf|extraFirst|extraSecond>  Period to start\nExample: scorebug clock start --period firstHalf\nclock stop: Pause the master clock.\nExample: scorebug clock stop\nclock adjust: Adjust the master clock by seconds or to cumulative mm:ss.\n  --by <integer>  Signed seconds\n  --to <string>  Cumulative mm:ss\nExample: scorebug clock adjust --by -5\nfixture list: List fixtures for a date and optional competition.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\nExample: scorebug fixture list --date today --competition ucl\nfixture load: Load a numbered fixture; refuses a live slot unless --force.\n  --date <string>  today or YYYY-MM-DD\n  --competition <string>  Competition name or id\n  --pick <integer>  1-based fixture number (required)\n  --force  Replace a live match\nExample: scorebug fixture load --date today --competition ucl --pick 1\ntheme list: List available themes and each slot\u2019s effective theme.\nExample: scorebug theme list\ntheme set: Set a theme override; default uses the competition\u2019s theme.\n  --id <string>  Theme id or default (required)\nExample: scorebug theme set --id nations-league\ngoal edit: Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.\n  --goal-id <string>  Goal UUID from status (required)\n  --minute <integer>  Goal minute\n  --plus <integer>  Added minutes\n  --scorer <string>  Scorer name; empty clears it\n  --own-goal  Mark as an own goal\n  --no-own-goal  Clear the own goal mark\n  --penalty  Mark as a penalty\n  --no-penalty  Clear the penalty mark\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug goal edit --goal-id <UUID> --minute 45 --plus 2 --scorer \"Mbapp\u00e9\"\nperiod end: End the live period: half time, full time or the extra-time breaks.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug period end\nadded set: Show the added time board; 0 hides it. A new period clears it.\n  --minutes <integer>  Added minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added set --minutes 4\nadded adjust: Raise or lower the added time board by whole minutes.\n  --by <integer>  Signed minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug added adjust --by 1\nteams swap: Swap home and away, with their scores, goals, shootout kicks and first leg.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug teams swap\nscorers show: Show goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers show\nscorers hide: Hide goal scorers under the score bug.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug scorers hide\naggregate set: Set the first-leg score so the overlay shows the aggregate.\n  --first-leg <string>  First-leg score H-A, from this match\u2019s home side (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate set --first-leg 2-1\naggregate clear: Remove the first-leg score and aggregate.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug aggregate clear\nshootout start: Freeze the clock and start a penalty shootout.\n  --first <home|away>  Side taking the first kick (default home)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout start --first away\nshootout kick: Record the next kick; the side defaults to whoever is due.\n  --result <scored|missed>  Kick result (required)\n  --side <home|away>  Kicking side\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout kick --result scored\nshootout undo: Remove the last recorded kick.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout undo\nshootout edit: Change one side\u2019s numbered kick to scored or missed.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --result <scored|missed>  Kick result (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout edit --side home --kick 2 --result missed\nshootout remove: Delete one side\u2019s numbered kick.\n  --side <home|away>  Kicking side (required)\n  --kick <integer>  That side\u2019s kick number, from 1 (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug shootout remove --side away --kick 3\nlive link: Link the slot to an ESPN event for live goals and scorers.\n  --event-id <string>  ESPN event id, 1 to 12 digits (required)\n  --league <string>  ESPN league slug, for example uefa.champions (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live link --event-id 704512 --league uefa.champions\nlive unlink: Stop following the linked ESPN event.\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live unlink\nlive auto: Turn automatic goal and scorer updates from the linked event on or off.\n  --state <on|off>  on or off (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live auto --state on\nlive delay: Delay live updates to match your stream delay.\n  --minutes <integer>  Delay in minutes (required)\n  --request-id <string>  Retry id, at most 121 characters\nExample: scorebug live delay --minutes 1\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.\n"
   },
   "manifest": {
    "exit": 0,
@@ -2377,7 +2387,8 @@
      }
     ],
     "version": "<volatile>"
-   }
+   },
+   "stdout_raw": "{\"name\":\"scorebug\",\"version\":\"<version>\",\"tools\":[{\"name\":\"status\",\"description\":\"Report app version and both matches without launching.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"match_set\",\"description\":\"Resolve clubs and set up a match; resets score unless --keep-score.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"home\":{\"type\":\"string\",\"description\":\"Home club name\"},\"away\":{\"type\":\"string\",\"description\":\"Away club name\"},\"competition\":{\"type\":\"string\",\"description\":\"Competition name or id\"},\"firstLeg\":{\"type\":\"string\",\"description\":\"First-leg score H-A\"},\"keepScore\":{\"type\":\"boolean\",\"description\":\"Keep score and phase\"},\"force\":{\"type\":\"boolean\",\"description\":\"Accept weak club matches or replace a live match\"},\"dryRun\":{\"type\":\"boolean\",\"description\":\"Resolve without changing anything\"},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"show\",\"description\":\"Put this slot on air.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"hide\",\"description\":\"Take this slot off air.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"reset\",\"description\":\"Reset the match, retaining teams, competition and first leg.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"yes\":{\"type\":\"boolean\",\"description\":\"Required confirmation\"},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"yes\"],\"additionalProperties\":false}},{\"name\":\"goal_add\",\"description\":\"Add one goal, then attach its scorer and minute.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"side\":{\"type\":\"string\",\"description\":\"Scoring side\",\"enum\":[\"home\",\"away\"]},\"minute\":{\"type\":\"integer\",\"description\":\"Goal minute\",\"minimum\":1,\"maximum\":130},\"plus\":{\"type\":\"integer\",\"description\":\"Added minutes\",\"minimum\":0,\"maximum\":30},\"scorer\":{\"type\":\"string\",\"description\":\"Scorer name\"},\"ownGoal\":{\"type\":\"boolean\",\"description\":\"Own goal\"},\"penalty\":{\"type\":\"boolean\",\"description\":\"Penalty\"},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"side\"],\"additionalProperties\":false}},{\"name\":\"goal_remove\",\"description\":\"Remove a goal by id or the latest on a side.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"goalId\":{\"type\":\"string\",\"description\":\"Goal UUID\"},\"side\":{\"type\":\"string\",\"description\":\"Scoring side\",\"enum\":[\"home\",\"away\"]},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"clock_start\",\"description\":\"Start a period or resume the current live period.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"period\":{\"type\":\"string\",\"description\":\"Period to start\",\"enum\":[\"firstHalf\",\"secondHalf\",\"extraFirst\",\"extraSecond\"]},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"clock_stop\",\"description\":\"Pause the master clock.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"clock_adjust\",\"description\":\"Adjust the master clock by seconds or to cumulative mm:ss.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"by\":{\"type\":\"integer\",\"description\":\"Signed seconds\",\"minimum\":-10000,\"maximum\":10000},\"to\":{\"type\":\"string\",\"description\":\"Cumulative mm:ss\"},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"fixture_list\",\"description\":\"List fixtures for a date and optional competition.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\",\"description\":\"today or YYYY-MM-DD\"},\"competition\":{\"type\":\"string\",\"description\":\"Competition name or id\"},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"fixture_load\",\"description\":\"Load a numbered fixture; refuses a live slot unless --force.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"date\":{\"type\":\"string\",\"description\":\"today or YYYY-MM-DD\"},\"competition\":{\"type\":\"string\",\"description\":\"Competition name or id\"},\"pick\":{\"type\":\"integer\",\"description\":\"1-based fixture number\",\"minimum\":1},\"force\":{\"type\":\"boolean\",\"description\":\"Replace a live match\"},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"pick\"],\"additionalProperties\":false}},{\"name\":\"theme_list\",\"description\":\"List available themes and each slot\u2019s effective theme.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"theme_set\",\"description\":\"Set a theme override; default uses the competition\u2019s theme.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"description\":\"Theme id or default\"},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"id\"],\"additionalProperties\":false}},{\"name\":\"goal_edit\",\"description\":\"Correct an existing goal\u2019s scorer, minute, own goal or penalty flag.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"goalId\":{\"type\":\"string\",\"description\":\"Goal UUID from status\"},\"minute\":{\"type\":\"integer\",\"description\":\"Goal minute\",\"minimum\":1,\"maximum\":130},\"plus\":{\"type\":\"integer\",\"description\":\"Added minutes\",\"minimum\":0,\"maximum\":30},\"scorer\":{\"type\":\"string\",\"description\":\"Scorer name; empty clears it\"},\"ownGoal\":{\"type\":\"boolean\",\"description\":\"Mark as an own goal\"},\"noOwnGoal\":{\"type\":\"boolean\",\"description\":\"Clear the own goal mark\"},\"penalty\":{\"type\":\"boolean\",\"description\":\"Mark as a penalty\"},\"noPenalty\":{\"type\":\"boolean\",\"description\":\"Clear the penalty mark\"},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"goalId\"],\"additionalProperties\":false}},{\"name\":\"period_end\",\"description\":\"End the live period: half time, full time or the extra-time breaks.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"added_set\",\"description\":\"Show the added time board; 0 hides it. A new period clears it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"minutes\":{\"type\":\"integer\",\"description\":\"Added minutes\",\"minimum\":0,\"maximum\":30},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"minutes\"],\"additionalProperties\":false}},{\"name\":\"added_adjust\",\"description\":\"Raise or lower the added time board by whole minutes.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"by\":{\"type\":\"integer\",\"description\":\"Signed minutes\",\"minimum\":-30,\"maximum\":30},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"by\"],\"additionalProperties\":false}},{\"name\":\"teams_swap\",\"description\":\"Swap home and away, with their scores, goals, shootout kicks and first leg.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"scorers_show\",\"description\":\"Show goal scorers under the score bug.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"scorers_hide\",\"description\":\"Hide goal scorers under the score bug.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"aggregate_set\",\"description\":\"Set the first-leg score so the overlay shows the aggregate.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"firstLeg\":{\"type\":\"string\",\"description\":\"First-leg score H-A, from this match\u2019s home side\"},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"firstLeg\"],\"additionalProperties\":false}},{\"name\":\"aggregate_clear\",\"description\":\"Remove the first-leg score and aggregate.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"shootout_start\",\"description\":\"Freeze the clock and start a penalty shootout.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"first\":{\"type\":\"string\",\"description\":\"Side taking the first kick (default home)\",\"enum\":[\"home\",\"away\"]},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"shootout_kick\",\"description\":\"Record the next kick; the side defaults to whoever is due.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"result\":{\"type\":\"string\",\"description\":\"Kick result\",\"enum\":[\"scored\",\"missed\"]},\"side\":{\"type\":\"string\",\"description\":\"Kicking side\",\"enum\":[\"home\",\"away\"]},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"result\"],\"additionalProperties\":false}},{\"name\":\"shootout_undo\",\"description\":\"Remove the last recorded kick.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"shootout_edit\",\"description\":\"Change one side\u2019s numbered kick to scored or missed.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"side\":{\"type\":\"string\",\"description\":\"Kicking side\",\"enum\":[\"home\",\"away\"]},\"kick\":{\"type\":\"integer\",\"description\":\"That side\u2019s kick number, from 1\",\"minimum\":1,\"maximum\":50},\"result\":{\"type\":\"string\",\"description\":\"Kick result\",\"enum\":[\"scored\",\"missed\"]},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"side\",\"kick\",\"result\"],\"additionalProperties\":false}},{\"name\":\"shootout_remove\",\"description\":\"Delete one side\u2019s numbered kick.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"side\":{\"type\":\"string\",\"description\":\"Kicking side\",\"enum\":[\"home\",\"away\"]},\"kick\":{\"type\":\"integer\",\"description\":\"That side\u2019s kick number, from 1\",\"minimum\":1,\"maximum\":50},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"side\",\"kick\"],\"additionalProperties\":false}},{\"name\":\"live_link\",\"description\":\"Link the slot to an ESPN event for live goals and scorers.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"eventId\":{\"type\":\"string\",\"description\":\"ESPN event id, 1 to 12 digits\"},\"league\":{\"type\":\"string\",\"description\":\"ESPN league slug, for example uefa.champions\"},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"eventId\",\"league\"],\"additionalProperties\":false}},{\"name\":\"live_unlink\",\"description\":\"Stop following the linked ESPN event.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[],\"additionalProperties\":false}},{\"name\":\"live_auto\",\"description\":\"Turn automatic goal and scorer updates from the linked event on or off.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"state\":{\"type\":\"string\",\"description\":\"on or off\",\"enum\":[\"on\",\"off\"]},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"state\"],\"additionalProperties\":false}},{\"name\":\"live_delay\",\"description\":\"Delay live updates to match your stream delay.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"minutes\":{\"type\":\"integer\",\"description\":\"Delay in minutes\",\"minimum\":0,\"maximum\":10},\"requestId\":{\"type\":\"string\",\"description\":\"Retry id, at most 121 characters\",\"minLength\":1,\"maxLength\":121},\"slot\":{\"type\":\"integer\",\"description\":\"Match slot\",\"enum\":[1,2]},\"show\":{\"type\":\"boolean\",\"description\":\"Show the installed app window after success (takes focus)\"}},\"required\":[\"minutes\"],\"additionalProperties\":false}}]}\n"
   },
   "match-set-weak": {
    "exit": 1,
@@ -2388,12 +2399,14 @@
      "message": "Weak match for Qqqq: Real Madrid; use --force after checking"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"weak_match\",\"message\":\"Weak match for Qqqq: Real Madrid; use --force after checking\"}}\n"
   },
   "no-arguments": {
    "exit": 2,
    "stderr": "usage: Choose a command; see scorebug --help\n",
-   "stdout": ""
+   "stdout": "",
+   "stdout_raw": ""
   },
   "offline-show": {
    "exit": 1,
@@ -2401,21 +2414,17 @@
    "stdout": {
     "error": {
      "code": "not_running",
-     "message": "Scorebug is not answering on port 65264"
+     "message": "Scorebug is not answering on port <endpoint>"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"not_running\",\"message\":\"Scorebug is not answering on port <endpoint>\"}}\n"
   },
   "offline-status": {
    "exit": 0,
    "stderr": "",
-   "stdout": {
-    "ok": true,
-    "result": {
-     "port": "<volatile>",
-     "running": false
-    }
-   }
+   "stdout": "{\"ok\":true,\"result\":{\"running\":false,\"port\":<endpoint>}}",
+   "stdout_raw": "{\"ok\":true,\"result\":{\"running\":false,\"port\":<endpoint>}}\n"
   },
   "offline-theme-list": {
    "exit": 1,
@@ -2423,10 +2432,17 @@
    "stdout": {
     "error": {
      "code": "not_running",
-     "message": "Scorebug is not answering on port 65264"
+     "message": "Scorebug is not answering on port <endpoint>"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"not_running\",\"message\":\"Scorebug is not answering on port <endpoint>\"}}\n"
+  },
+  "reset-help": {
+   "exit": 0,
+   "stderr": "",
+   "stdout": "scorebug \u2014 control Scorebug over localhost HTTP\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.",
+   "stdout_raw": "scorebug \u2014 control Scorebug over localhost HTTP\nreset: Reset the match, retaining teams, competition and first leg.\n  --yes  Required confirmation (required)\nExample: scorebug reset --yes\nmcp-manifest: print the command schemas (Example: scorebug mcp-manifest)\nGlobal flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h\nExit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.\n"
   },
   "reset-unconfirmed": {
    "exit": 2,
@@ -2437,7 +2453,8 @@
      "message": "--yes is required"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--yes is required\"}}\n"
   },
   "show-flag-off-default-port": {
    "exit": 2,
@@ -2448,7 +2465,8 @@
      "message": "--show targets the installed app on port 8600 only"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--show targets the installed app on port 8600 only\"}}\n"
   },
   "show-slot-2": {
    "exit": 0,
@@ -2482,7 +2500,8 @@
      "slot": 2,
      "visible": true
     }
-   }
+   },
+   "stdout_raw": "{\"ok\":true,\"result\":{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}}\n"
   },
   "skill-fixture-list": {
    "exit": 0,
@@ -2498,7 +2517,8 @@
       "pick": 1
      }
     ]
-   }
+   },
+   "stdout_raw": "{\"date\":\"2026-11-27\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}\n"
   },
   "skill-fixture-load": {
    "exit": 0,
@@ -2535,7 +2555,8 @@
     "showScorers": null,
     "slot": 1,
     "visible": false
-   }
+   },
+   "stdout_raw": "{\"slot\":1,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":{\"eventId\":\"704512\",\"league\":\"esp.1\",\"auto\":null,\"delayMinutes\":null,\"notice\":null},\"goals\":[]}\n"
   },
   "skill-hide": {
    "exit": 0,
@@ -2575,7 +2596,8 @@
     "showScorers": null,
     "slot": 1,
     "visible": true
-   }
+   },
+   "stdout_raw": "{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}\n"
   },
   "skill-match-set": {
    "exit": 0,
@@ -2615,7 +2637,8 @@
     "showScorers": null,
     "slot": 1,
     "visible": false
-   }
+   },
+   "stdout_raw": "{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}\n"
   },
   "skill-match-set-dry-run": {
    "exit": 0,
@@ -2633,7 +2656,8 @@
      "id": "real-madrid",
      "name": "Real Madrid"
     }
-   }
+   },
+   "stdout_raw": "{\"dryRun\":true,\"competitionId\":\"champions-league\",\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"}}\n"
   },
   "skill-match-set-keep": {
    "exit": 0,
@@ -2664,7 +2688,8 @@
     "showScorers": null,
     "slot": 2,
     "visible": false
-   }
+   },
+   "stdout_raw": "{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}\n"
   },
   "skill-reset": {
    "exit": 0,
@@ -2704,7 +2729,8 @@
     "showScorers": null,
     "slot": 1,
     "visible": true
-   }
+   },
+   "stdout_raw": "{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}\n"
   },
   "skill-show": {
    "exit": 0,
@@ -2744,7 +2770,8 @@
     "showScorers": null,
     "slot": 1,
     "visible": true
-   }
+   },
+   "stdout_raw": "{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}\n"
   },
   "skill-status": {
    "exit": 0,
@@ -2821,12 +2848,14 @@
      "running": true,
      "version": "<volatile>"
     }
-   }
+   },
+   "stdout_raw": "{\"ok\":true,\"result\":{\"running\":true,\"version\":\"fixture\",\"port\":8600,\"matches\":[{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]},{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}]}}\n"
   },
   "status-text": {
    "exit": 0,
    "stderr": "",
-   "stdout": "Slot 1: Real Madrid 1\u20130 Inter \u00b7 preMatch 00:00\nSlot 2: Barcelona 0\u20130 Real Madrid \u00b7 preMatch 00:00"
+   "stdout": "Slot 1: Real Madrid 1\u20130 Inter \u00b7 preMatch 00:00\nSlot 2: Barcelona 0\u20130 Real Madrid \u00b7 preMatch 00:00",
+   "stdout_raw": "Slot 1: Real Madrid 1\u20130 Inter \u00b7 preMatch 00:00\nSlot 2: Barcelona 0\u20130 Real Madrid \u00b7 preMatch 00:00\n"
   },
   "unknown-command": {
    "exit": 2,
@@ -2837,7 +2866,8 @@
      "message": "Choose a command; see scorebug --help"
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"Choose a command; see scorebug --help\"}}\n"
   },
   "unknown-flag": {
    "exit": 2,
@@ -2848,12 +2878,13 @@
      "message": "Unknown option '--nope'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \"--nope\""
     },
     "ok": false
-   }
+   },
+   "stdout_raw": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"Unknown option '--nope'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- \\\"--nope\\\"\"}}\n"
   }
  },
  "fallback": "2025-06-18",
- "format": 2,
- "harness_sha256": "c2ee2887858979bf16e8452c135d6a5ced0ed271ad4efc51f6d361350c2e20f5",
+ "format": 3,
+ "harness_sha256": "cbfd629f282f769decdbf19a8eb8b233ddeb8db906a1a61a4e37d2b214722958",
  "legacy": {
   "2025-06-18": {
    "1": {
@@ -2876,79 +2907,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "matches": [
-          {
-           "addedMinutes": null,
-           "away": {
-            "code": "INT",
-            "id": "inter",
-            "name": "Inter"
-           },
-           "clock": "00:00",
-           "competitionId": "champions-league",
-           "firstLeg": null,
-           "goals": [
-            {
-             "id": "00000000-0000-0000-0000-000000000001",
-             "minute": "23'",
-             "ownGoal": false,
-             "penalty": false,
-             "scorer": "Fixture",
-             "side": "home"
-            }
-           ],
-           "home": {
-            "code": "RMA",
-            "id": "real-madrid",
-            "name": "Real Madrid"
-           },
-           "live": null,
-           "phase": "preMatch",
-           "score": [
-            1,
-            0
-           ],
-           "shootout": null,
-           "showScorers": null,
-           "slot": 1,
-           "visible": false
-          },
-          {
-           "addedMinutes": null,
-           "away": {
-            "code": "RMA",
-            "id": "real-madrid",
-            "name": "Real Madrid"
-           },
-           "clock": "00:00",
-           "competitionId": "la-liga",
-           "firstLeg": null,
-           "goals": [],
-           "home": {
-            "code": "BAR",
-            "id": "barcelona",
-            "name": "Barcelona"
-           },
-           "live": null,
-           "phase": "preMatch",
-           "score": [
-            0,
-            0
-           ],
-           "shootout": null,
-           "showScorers": null,
-           "slot": 2,
-           "visible": false
-          }
-         ],
-         "port": "<volatile>",
-         "running": true,
-         "version": "<volatile>"
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"running\":true,\"version\":\"<volatile>\",\"port\":\"<volatile>\",\"matches\":[{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]},{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}]}}",
        "type": "text"
       }
      ]
@@ -2960,45 +2919,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "INT",
-          "id": "inter",
-          "name": "Inter"
-         },
-         "clock": "00:00",
-         "competitionId": "champions-league",
-         "firstLeg": null,
-         "goals": [
-          {
-           "id": "00000000-0000-0000-0000-000000000001",
-           "minute": "23'",
-           "ownGoal": false,
-           "penalty": false,
-           "scorer": "Fixture",
-           "side": "home"
-          }
-         ],
-         "home": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "live": null,
-         "phase": "preMatch",
-         "score": [
-          1,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 1,
-         "visible": true
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}}",
        "type": "text"
       }
      ]
@@ -3010,23 +2931,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "away": {
-          "code": "INT",
-          "id": "inter",
-          "name": "Inter"
-         },
-         "competitionId": "champions-league",
-         "dryRun": true,
-         "home": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         }
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"dryRun\":true,\"competitionId\":\"champions-league\",\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"}}}",
        "type": "text"
       }
      ]
@@ -3038,42 +2943,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "clock": "00:00",
-         "competitionId": "la-liga",
-         "firstLeg": null,
-         "goals": [],
-         "home": {
-          "code": "BAR",
-          "id": "barcelona",
-          "name": "Barcelona"
-         },
-         "live": {
-          "auto": null,
-          "delayMinutes": null,
-          "eventId": "704512",
-          "league": "esp.1",
-          "notice": null
-         },
-         "phase": "preMatch",
-         "score": [
-          0,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 1,
-         "visible": false
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":1,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":{\"eventId\":\"704512\",\"league\":\"esp.1\",\"auto\":null,\"delayMinutes\":null,\"notice\":null},\"goals\":[]}}",
        "type": "text"
       }
      ]
@@ -3085,36 +2955,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "clock": "00:00",
-         "competitionId": "la-liga",
-         "firstLeg": null,
-         "goals": [],
-         "home": {
-          "code": "BAR",
-          "id": "barcelona",
-          "name": "Barcelona"
-         },
-         "live": null,
-         "phase": "preMatch",
-         "score": [
-          0,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 2,
-         "visible": true
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}}",
        "type": "text"
       }
      ]
@@ -3126,13 +2967,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "error": {
-         "code": "usage",
-         "message": "--yes is required"
-        },
-        "ok": false
-       },
+       "text": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--yes is required\"}}",
        "type": "text"
       }
      ],
@@ -4269,21 +4104,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "date": "<volatile>",
-         "fixtures": [
-          {
-           "away": "Real Madrid",
-           "competition": "esp.1",
-           "home": "Barcelona",
-           "kickoff": "2026-11-27T20:00:00Z",
-           "pick": 1
-          }
-         ]
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"date\":\"<volatile>\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
        "type": "text"
       }
      ]
@@ -4335,79 +4156,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "matches": [
-          {
-           "addedMinutes": null,
-           "away": {
-            "code": "INT",
-            "id": "inter",
-            "name": "Inter"
-           },
-           "clock": "00:00",
-           "competitionId": "champions-league",
-           "firstLeg": null,
-           "goals": [
-            {
-             "id": "00000000-0000-0000-0000-000000000001",
-             "minute": "23'",
-             "ownGoal": false,
-             "penalty": false,
-             "scorer": "Fixture",
-             "side": "home"
-            }
-           ],
-           "home": {
-            "code": "RMA",
-            "id": "real-madrid",
-            "name": "Real Madrid"
-           },
-           "live": null,
-           "phase": "preMatch",
-           "score": [
-            1,
-            0
-           ],
-           "shootout": null,
-           "showScorers": null,
-           "slot": 1,
-           "visible": false
-          },
-          {
-           "addedMinutes": null,
-           "away": {
-            "code": "RMA",
-            "id": "real-madrid",
-            "name": "Real Madrid"
-           },
-           "clock": "00:00",
-           "competitionId": "la-liga",
-           "firstLeg": null,
-           "goals": [],
-           "home": {
-            "code": "BAR",
-            "id": "barcelona",
-            "name": "Barcelona"
-           },
-           "live": null,
-           "phase": "preMatch",
-           "score": [
-            0,
-            0
-           ],
-           "shootout": null,
-           "showScorers": null,
-           "slot": 2,
-           "visible": false
-          }
-         ],
-         "port": "<volatile>",
-         "running": true,
-         "version": "<volatile>"
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"running\":true,\"version\":\"<volatile>\",\"port\":\"<volatile>\",\"matches\":[{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]},{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}]}}",
        "type": "text"
       }
      ]
@@ -4419,45 +4168,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "INT",
-          "id": "inter",
-          "name": "Inter"
-         },
-         "clock": "00:00",
-         "competitionId": "champions-league",
-         "firstLeg": null,
-         "goals": [
-          {
-           "id": "00000000-0000-0000-0000-000000000001",
-           "minute": "23'",
-           "ownGoal": false,
-           "penalty": false,
-           "scorer": "Fixture",
-           "side": "home"
-          }
-         ],
-         "home": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "live": null,
-         "phase": "preMatch",
-         "score": [
-          1,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 1,
-         "visible": true
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":1,\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"},\"score\":[1,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"champions-league\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[{\"id\":\"00000000-0000-0000-0000-000000000001\",\"side\":\"home\",\"minute\":\"23'\",\"scorer\":\"Fixture\",\"ownGoal\":false,\"penalty\":false}]}}",
        "type": "text"
       }
      ]
@@ -4469,23 +4180,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "away": {
-          "code": "INT",
-          "id": "inter",
-          "name": "Inter"
-         },
-         "competitionId": "champions-league",
-         "dryRun": true,
-         "home": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         }
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"dryRun\":true,\"competitionId\":\"champions-league\",\"home\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"away\":{\"id\":\"inter\",\"name\":\"Inter\",\"code\":\"INT\"}}}",
        "type": "text"
       }
      ]
@@ -4497,42 +4192,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "clock": "00:00",
-         "competitionId": "la-liga",
-         "firstLeg": null,
-         "goals": [],
-         "home": {
-          "code": "BAR",
-          "id": "barcelona",
-          "name": "Barcelona"
-         },
-         "live": {
-          "auto": null,
-          "delayMinutes": null,
-          "eventId": "704512",
-          "league": "esp.1",
-          "notice": null
-         },
-         "phase": "preMatch",
-         "score": [
-          0,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 1,
-         "visible": false
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":1,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":false,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":{\"eventId\":\"704512\",\"league\":\"esp.1\",\"auto\":null,\"delayMinutes\":null,\"notice\":null},\"goals\":[]}}",
        "type": "text"
       }
      ]
@@ -4544,36 +4204,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "addedMinutes": null,
-         "away": {
-          "code": "RMA",
-          "id": "real-madrid",
-          "name": "Real Madrid"
-         },
-         "clock": "00:00",
-         "competitionId": "la-liga",
-         "firstLeg": null,
-         "goals": [],
-         "home": {
-          "code": "BAR",
-          "id": "barcelona",
-          "name": "Barcelona"
-         },
-         "live": null,
-         "phase": "preMatch",
-         "score": [
-          0,
-          0
-         ],
-         "shootout": null,
-         "showScorers": null,
-         "slot": 2,
-         "visible": true
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"slot\":2,\"home\":{\"id\":\"barcelona\",\"name\":\"Barcelona\",\"code\":\"BAR\"},\"away\":{\"id\":\"real-madrid\",\"name\":\"Real Madrid\",\"code\":\"RMA\"},\"score\":[0,0],\"phase\":\"preMatch\",\"clock\":\"00:00\",\"addedMinutes\":null,\"visible\":true,\"showScorers\":null,\"competitionId\":\"la-liga\",\"firstLeg\":null,\"shootout\":null,\"live\":null,\"goals\":[]}}",
        "type": "text"
       }
      ]
@@ -4585,13 +4216,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "error": {
-         "code": "usage",
-         "message": "--yes is required"
-        },
-        "ok": false
-       },
+       "text": "{\"ok\":false,\"error\":{\"code\":\"usage\",\"message\":\"--yes is required\"}}",
        "type": "text"
       }
      ],
@@ -5728,21 +5353,7 @@
     "result": {
      "content": [
       {
-       "text": {
-        "ok": true,
-        "result": {
-         "date": "<volatile>",
-         "fixtures": [
-          {
-           "away": "Real Madrid",
-           "competition": "esp.1",
-           "home": "Barcelona",
-           "kickoff": "2026-11-27T20:00:00Z",
-           "pick": 1
-          }
-         ]
-        }
-       },
+       "text": "{\"ok\":true,\"result\":{\"date\":\"<volatile>\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
        "type": "text"
       }
      ]
@@ -5772,6 +5383,25 @@
     "id": 7,
     "jsonrpc": "2.0"
    }
+  }
+ },
+ "main_version": "1.2.0",
+ "odd": {
+  "odd-json": {
+   "error": {
+    "code": -32700,
+    "message": "Parse error"
+   },
+   "id": null,
+   "jsonrpc": "2.0"
+  },
+  "odd-rpc": {
+   "error": {
+    "code": -32600,
+    "message": "Invalid request"
+   },
+   "id": "bad-rpc",
+   "jsonrpc": "2.0"
   }
  },
  "revision": "4605a34890d64e6ee7e7a5b1a6b671d6db76fb43"
