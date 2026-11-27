@@ -47,15 +47,16 @@ export const commands = [
  ['live delay','Delay live updates to match your stream delay.',{minutes:num('Delay in minutes',{minimum:0,maximum:10}),requestId},['minutes'],'scorebug live delay --minutes 1',true],
 ].map(([command,description,properties,required,example,slot])=>({command,name:command.replaceAll(' ','_'),description,properties,required,example,slot}));
 // MCP title and hints per command, served only on the 2026-07-28 path so older hosts' approvals stay as they were.
-// r read only; d deletes or overwrites match data (score, goals, kicks, teams, first leg); i repeating the same call
-// changes nothing more (without a retry id); o makes the app reach ESPN or another live data service.
+// r read only; d deletes or overwrites match data (score, goals, kicks, teams, first leg, clock, added time); i repeating
+// the same call changes nothing more (without a retry id); o makes the app reach ESPN or another live data service, now
+// or by starting its poll (clock start leaves pre-match, which lets a linked feed poll).
 const about = {status:['Status','ri'],'match set':['Set up a match','dio'],show:['Put a slot on air','i'],hide:['Take a slot off air','i'],
- reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock',''],
- 'clock stop':['Pause the clock','i'],'clock adjust':['Adjust the clock',''],'fixture list':['List fixtures','rio'],'fixture load':['Load a fixture','dio'],
+ reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock','do'],
+ 'clock stop':['Pause the clock','i'],'clock adjust':['Adjust the clock','d'],'fixture list':['List fixtures','rio'],'fixture load':['Load a fixture','dio'],
  'theme list':['List themes','ri'],'theme set':['Set the theme','i'],'goal edit':['Correct a goal','di'],'period end':['End the period',''],
- 'added set':['Set added time','i'],'added adjust':['Change added time',''],'teams swap':['Swap home and away',''],'scorers show':['Show scorers','i'],
+ 'added set':['Set added time','di'],'added adjust':['Change added time','d'],'teams swap':['Swap home and away',''],'scorers show':['Show scorers','i'],
  'scorers hide':['Hide scorers','i'],'aggregate set':['Set the first leg','di'],'aggregate clear':['Clear the first leg','di'],
- 'shootout start':['Start a shootout',''],'shootout kick':['Record a kick',''],'shootout undo':['Undo the last kick','d'],
+ 'shootout start':['Start a shootout','d'],'shootout kick':['Record a kick',''],'shootout undo':['Undo the last kick','d'],
  'shootout edit':['Change a kick','di'],'shootout remove':['Delete a kick','d'],'live link':['Link live data','io'],'live unlink':['Unlink live data','i'],
  'live auto':['Automatic live updates','io'],'live delay':['Live data delay','i']};
 const flag = key => key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
