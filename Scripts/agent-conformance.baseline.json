@@ -1,5 +1,5 @@
 {
- "captured": "2026-11-27T03:37:27Z",
+ "captured": "2026-11-27T03:40:50Z",
  "catalogue": [
   {
    "description": "Report app version and both matches without launching.",
@@ -1180,7 +1180,7 @@
    "stdout": {
     "ok": true,
     "result": {
-     "date": "<volatile>",
+     "date": "2026-11-27",
      "fixtures": [
       {
        "away": "Real Madrid",
@@ -1611,7 +1611,10 @@
          "description": "Competition name or id",
          "type": "string"
         },
-        "date": "<volatile>",
+        "date": {
+         "description": "today or YYYY-MM-DD",
+         "type": "string"
+        },
         "show": {
          "description": "Show the installed app window after success (takes focus)",
          "type": "boolean"
@@ -1631,7 +1634,10 @@
          "description": "Competition name or id",
          "type": "string"
         },
-        "date": "<volatile>",
+        "date": {
+         "description": "today or YYYY-MM-DD",
+         "type": "string"
+        },
         "force": {
          "description": "Replace a live match",
          "type": "boolean"
@@ -2507,7 +2513,7 @@
    "exit": 0,
    "stderr": "",
    "stdout": {
-    "date": "<volatile>",
+    "date": "2026-11-27",
     "fixtures": [
      {
       "away": "Real Madrid",
@@ -3316,7 +3322,10 @@
           "description": "Competition name or id",
           "type": "string"
          },
-         "date": "<volatile>",
+         "date": {
+          "description": "today or YYYY-MM-DD",
+          "type": "string"
+         },
          "show": {
           "description": "Show the installed app window after success (takes focus)",
           "type": "boolean"
@@ -3336,7 +3345,10 @@
           "description": "Competition name or id",
           "type": "string"
          },
-         "date": "<volatile>",
+         "date": {
+          "description": "today or YYYY-MM-DD",
+          "type": "string"
+         },
          "force": {
           "description": "Replace a live match",
           "type": "boolean"
@@ -4104,7 +4116,7 @@
     "result": {
      "content": [
       {
-       "text": "{\"ok\":true,\"result\":{\"date\":\"<volatile>\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
+       "text": "{\"ok\":true,\"result\":{\"date\":\"2026-11-27\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
        "type": "text"
       }
      ]
@@ -4565,7 +4577,10 @@
           "description": "Competition name or id",
           "type": "string"
          },
-         "date": "<volatile>",
+         "date": {
+          "description": "today or YYYY-MM-DD",
+          "type": "string"
+         },
          "show": {
           "description": "Show the installed app window after success (takes focus)",
           "type": "boolean"
@@ -4585,7 +4600,10 @@
           "description": "Competition name or id",
           "type": "string"
          },
-         "date": "<volatile>",
+         "date": {
+          "description": "today or YYYY-MM-DD",
+          "type": "string"
+         },
          "force": {
           "description": "Replace a live match",
           "type": "boolean"
@@ -5353,7 +5371,7 @@
     "result": {
      "content": [
       {
-       "text": "{\"ok\":true,\"result\":{\"date\":\"<volatile>\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
+       "text": "{\"ok\":true,\"result\":{\"date\":\"2026-11-27\",\"fixtures\":[{\"pick\":1,\"home\":\"Barcelona\",\"away\":\"Real Madrid\",\"kickoff\":\"2026-11-27T20:00:00Z\",\"competition\":\"esp.1\"}]}}",
        "type": "text"
       }
      ]
