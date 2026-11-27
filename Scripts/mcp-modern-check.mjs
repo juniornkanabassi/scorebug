@@ -47,5 +47,9 @@ try {
  assert.match((await call('server/discover',{_meta:full})).result.instructions,/clock_start from before kick-off/);checks++;
  const modernClock=(await call('tools/list',{_meta:full})).result.tools.find(t=>t.name==='clock_start').description;
  assert.match(modernClock,/ESPN/);assert.equal(legacy.result.tools.find(t=>t.name==='clock_start').description,'Start a period or resume the current live period.');checks++;
+ // PITFALLS 6-7: existing help is byte-identical to 1.2.0 (no added lines), and the new --version --json uses {ok,data}.
+ const {execFileSync}=await import('node:child_process');const cli=(...a)=>execFileSync(process.execPath,[real,...a],{env:{...process.env,SCOREBUG_PORT:'1'},encoding:'utf8'});
+ for(const h of [['--help'],['status','--help']]){const text=cli(...h);assert.doesNotMatch(text,/Read only:|opens the installed app in the background|--version/,h.join(' '));assert.match(text,/--help\/-h\nExit codes/);}checks++;
+ assert.deepEqual(Object.keys(JSON.parse(cli('--version','--json'))),['ok','data']);checks++;
  console.log(`${checks} MCP modern checks passed`);
 }finally{clearTimeout(timer);child.kill();rmSync(dir,{recursive:true,force:true});}

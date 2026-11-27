@@ -72,9 +72,7 @@ class Failure extends Error {constructor(code,message,exit=1){super(message);thi
 const usage = message => {throw new Failure('usage',message,2);};
 function help(command) {
  const selected=command?[command]:commands;
- return ['scorebug — control Scorebug over localhost HTTP',...selected.flatMap(c=>[`${c.command}: ${c.description}`,...Object.entries(c.properties).map(([k,v])=>`  --${flag(k)}${v.type==='boolean'?'':` <${v.enum?.join('|')??v.type}>`}  ${v.description}${c.required.includes(k)?' (required)':''}`),`Example: ${c.example}`]),'mcp-manifest: print the command schemas (Example: scorebug mcp-manifest)',`Read only: ${commands.filter(c=>about[c.command][1].includes('r')).map(c=>c.command).join(', ')}, and match set --dry-run. The others change the match or what is on air.`,
-  'On port 8600 every command except status opens the installed app in the background if it is closed (--no-launch stops that).',
-  'Global flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h, --version','Exit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.'].join('\n');
+ return ['scorebug — control Scorebug over localhost HTTP',...selected.flatMap(c=>[`${c.command}: ${c.description}`,...Object.entries(c.properties).map(([k,v])=>`  --${flag(k)}${v.type==='boolean'?'':` <${v.enum?.join('|')??v.type}>`}  ${v.description}${c.required.includes(k)?' (required)':''}`),`Example: ${c.example}`]),'mcp-manifest: print the command schemas (Example: scorebug mcp-manifest)','Global flags: --port <1024..65535> ($SCOREBUG_PORT or 8600), --slot <1|2> (1), --json, --show, --no-launch, --help/-h','Exit codes: 0 success, 1 action error, 2 usage. --show takes focus on port 8600 only.'].join('\n');
 }
 function summary(state,slot) {
  const matches=state.matches.filter(m=>!slot||m.slot===slot).map(m=>{
@@ -103,7 +101,7 @@ export async function main(args=process.argv.slice(2)) {
   let parsed;try {parsed=parseArgs({args,options,allowPositionals:true});}catch(e){usage(e.message);}
   const {values,positionals}=parsed;json=!!values.json;
   const name=positionals.join(' '), command=commands.find(c=>c.command===name);
-  if(values.version&&!name){const {version}=manifest();console.log(json?JSON.stringify({ok:true,result:{name:'scorebug',version}}):`scorebug ${version}`);return 0;}
+  if(values.version&&!name){const {version}=manifest();console.log(json?JSON.stringify({ok:true,data:{name:'scorebug',version}}):`scorebug ${version}`);return 0;}
   if(values.help) {if(name && !command && name!=='mcp-manifest')usage('Unknown command '+name);console.log(help(command));return 0;}
   if(name==='mcp-manifest'){console.log(JSON.stringify(manifest()));return 0;}
   if(!command)usage('Choose a command; see scorebug --help');
