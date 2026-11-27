@@ -96,6 +96,7 @@
    "fixture_list": {"readOnlyHint": true, "openWorldHint": true},
    "fixture_load": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": true},
    "reset": {"readOnlyHint": false, "destructiveHint": true},
+   "match_set": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": true},
    "goal_add": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false},
    "show": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true}
   }

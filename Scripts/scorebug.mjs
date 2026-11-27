@@ -49,7 +49,7 @@ export const commands = [
 // MCP title and hints per command, served only on the 2026-07-28 path so older hosts' approvals stay as they were.
 // r read only; d deletes or overwrites match data (score, goals, kicks, teams, first leg); i repeating the same call
 // changes nothing more (without a retry id); o makes the app reach ESPN or another live data service.
-const about = {status:['Status','ri'],'match set':['Set up a match','di'],show:['Put a slot on air','i'],hide:['Take a slot off air','i'],
+const about = {status:['Status','ri'],'match set':['Set up a match','dio'],show:['Put a slot on air','i'],hide:['Take a slot off air','i'],
  reset:['Reset the match','di'],'goal add':['Add a goal',''],'goal remove':['Remove a goal','d'],'clock start':['Start or resume the clock',''],
  'clock stop':['Pause the clock','i'],'clock adjust':['Adjust the clock',''],'fixture list':['List fixtures','rio'],'fixture load':['Load a fixture','dio'],
  'theme list':['List themes','ri'],'theme set':['Set the theme','i'],'goal edit':['Correct a goal','di'],'period end':['End the period',''],
