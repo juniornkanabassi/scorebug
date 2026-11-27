@@ -80,15 +80,15 @@
   ]
  },
  "mcp": {
-  "read": {"name": "fixture_list", "arguments": {"date": "2026-11-27"}},
+  "read": {"name": "fixture_list", "arguments": {"date": "2026-11-27"}, "expect": {"ok": true}},
   "invalid": {"name": "clock_adjust", "arguments": {"by": "oops"}},
   "calls": [
-   {"name": "status", "arguments": {}},
-   {"name": "goal_add", "arguments": {"side": "home", "scorer": "-x y $(id) ;", "requestId": "conformance-1"}, "backend_receives": "-x y $(id) ;"},
-   {"name": "match_set", "arguments": {"home": "Real Madrid", "away": "Inter", "competition": "ucl", "dryRun": true}},
-   {"name": "fixture_load", "arguments": {"date": "2026-11-27", "competition": "La Liga", "pick": 1}},
-   {"name": "show", "arguments": {"slot": 2}},
-   {"name": "reset", "arguments": {}}
+   {"name": "status", "arguments": {}, "outcome": "success", "expect": {"ok": true, "result": {"running": true}}},
+   {"name": "goal_add", "arguments": {"side": "home", "scorer": "-x y $(id) ;", "requestId": "conformance-1"}, "backend_receives": "-x y $(id) ;", "outcome": "success", "expect": {"ok": true}},
+   {"name": "match_set", "arguments": {"home": "Real Madrid", "away": "Inter", "competition": "ucl", "dryRun": true}, "outcome": "success", "expect": {"ok": true}},
+   {"name": "fixture_load", "arguments": {"date": "2026-11-27", "competition": "La Liga", "pick": 1}, "outcome": "success", "expect": {"ok": true}},
+   {"name": "show", "arguments": {"slot": 2}, "outcome": "success", "expect": {"ok": true, "result": {"slot": 2}}},
+   {"name": "reset", "arguments": {}, "outcome": "error", "expect": {"ok": false, "error": {"code": "usage"}}}
   ],
   "hints": {
    "status": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false},
@@ -98,8 +98,24 @@
    "reset": {"readOnlyHint": false, "destructiveHint": true},
    "match_set": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": true},
    "goal_add": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": false},
-   "show": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true}
-  }
+   "show": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true},
+   "clock_start": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": true},
+   "clock_adjust": {"destructiveHint": true}
+  },
+  "descriptions": {"clock_start": ["resets the clock", "ESPN"]}
  },
- "public_cache": []
+ "app_suite": {
+  "commands": [
+   {"name": "swift-build", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "build", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 1800},
+   {"name": "swift-test", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "test", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift"], "cwd": "..", "timeout_s": 1800},
+   {"name": "core-checks", "argv": ["lockf", "-k", "/private/tmp/aistd-xcode.lock", "swift", "run", "--scratch-path", "/private/tmp/aistd-build/scorebug/swift", "CoreChecks"], "cwd": "..", "timeout_s": 900},
+   {"name": "grid-lint", "argv": ["zsh", "tools/grid-lint.sh"], "cwd": "..", "timeout_s": 60},
+   {"name": "overlay-check", "argv": ["node", "Scripts/overlay-check.mjs"], "cwd": "..", "timeout_s": 120},
+   {"name": "plugin-command-check", "argv": ["node", "Scripts/plugin-command-check.mjs"], "cwd": "..", "timeout_s": 120},
+   {"name": "scorebug-check", "argv": ["node", "Scripts/scorebug-check.mjs"], "cwd": "..", "timeout_s": 300},
+   {"name": "mcp-modern-check", "argv": ["node", "Scripts/mcp-modern-check.mjs"], "cwd": "..", "timeout_s": 120}
+  ],
+  "covers": [],
+  "extensions": {}
+ }
 }
